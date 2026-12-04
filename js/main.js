@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initRevealAnimations();
   initHeroStatCounters();
-  initInteractiveMotion();
   initProjectFilters();
   initStoryFilters();
   initPhotoLightbox();
@@ -106,7 +105,7 @@ function initRevealAnimations() {
     '.stack-ledger .stack-row',
     '.experience-timeline .timeline-item',
     '.edu-stack .edu-card',
-    '.certs-grid .cert-card',
+    '.certs-grid .cert-item',
     '.island-nodes-grid .island-node'
   ];
   staggerSelectors.forEach(sel => {
@@ -183,86 +182,6 @@ function initHeroStatCounters() {
     }
 
     requestAnimationFrame(tick);
-  });
-}
-
-/* ── 4c. Pointer Depth Tilt, Studio Aura, Magnetic CTAs & Scroll Parallax ── */
-function initInteractiveMotion() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const heroSec = document.getElementById('hero');
-  if (heroSec) {
-    let parallaxTicking = false;
-    const updateParallax = () => {
-      parallaxTicking = false;
-      const y = Math.min(26, Math.max(-10, window.scrollY * 0.042));
-      heroSec.style.setProperty('--hero-parallax', `${y.toFixed(1)}px`);
-    };
-    window.addEventListener('scroll', () => {
-      if (!parallaxTicking) {
-        parallaxTicking = true;
-        requestAnimationFrame(updateParallax);
-      }
-    }, { passive: true });
-  }
-
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    return;
-  }
-
-  if (heroSec) {
-    heroSec.addEventListener('pointermove', (e) => {
-      const rect = heroSec.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const gx = ((e.clientX - rect.left) / rect.width) * 100;
-      const gy = ((e.clientY - rect.top) / rect.height) * 100;
-      heroSec.style.setProperty('--hero-gx', `${gx.toFixed(1)}%`);
-      heroSec.style.setProperty('--hero-gy', `${gy.toFixed(1)}%`);
-    }, { passive: true });
-  }
-
-  const spotlightTargets = document.querySelectorAll('.project-card, .drivefolio-showcase-card');
-  spotlightTargets.forEach(card => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
-      card.style.setProperty('--my', `${y.toFixed(1)}%`);
-    }, { passive: true });
-  });
-
-  const frame = document.querySelector('.monograph-frame');
-  if (frame) {
-    frame.addEventListener('pointermove', (e) => {
-      const rect = frame.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      frame.style.setProperty('--tilt-x', `${(-ny * 4.5).toFixed(2)}deg`);
-      frame.style.setProperty('--tilt-y', `${(nx * 4.5).toFixed(2)}deg`);
-    }, { passive: true });
-
-    frame.addEventListener('pointerleave', () => {
-      frame.style.setProperty('--tilt-x', '0deg');
-      frame.style.setProperty('--tilt-y', '0deg');
-    });
-  }
-
-  document.querySelectorAll('.hero-ctas .btn-primary, .nav-drivefolio-pill').forEach(btn => {
-    btn.classList.add('btn-magnetic');
-    btn.addEventListener('pointermove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
-      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-      btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
-      btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
-    }, { passive: true });
-    btn.addEventListener('pointerleave', () => {
-      btn.style.setProperty('--mag-x', '0px');
-      btn.style.setProperty('--mag-y', '0px');
-    });
   });
 }
 

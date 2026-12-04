@@ -101,6 +101,7 @@
     (function () {
       const stories = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.stories) || [];
       if (!stories.length) return;
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
       const params = new URLSearchParams(window.location.search);
       const storyId = params.get('id') || 'gold-in-the-mist';
@@ -130,17 +131,16 @@
         <article class="story-card">
           <div class="story-media">
             <picture>
-              <source srcset="${item.webp}" type="image/webp" />
-              <img src="${item.img}" alt="${item.title}" loading="lazy" />
+              <source srcset="${esc(item.webp)}" type="image/webp" />
+              <img src="${esc(item.img)}" alt="${esc(item.title)}" loading="lazy" />
             </picture>
-            <span class="story-badge">${item.tag}</span>
           </div>
           <div class="story-body">
-            <div class="story-meta"><span>${item.location}</span><span>${item.date}</span></div>
-            <h4>${item.title}</h4>
-            <p>${item.excerpt}</p>
+            <div class="story-meta"><span>${esc(item.tag)} · ${esc(item.location)}</span><span>${esc(item.date)}</span></div>
+            <h4>${esc(item.title)}</h4>
+            <p>${esc(item.excerpt)}</p>
             <div class="story-actions">
-              <a href="article.html?id=${item.id}" class="card-action-link">Read Visual Story <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="article.html?id=${encodeURIComponent(item.id)}" class="card-action-link">Read Visual Story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>

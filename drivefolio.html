@@ -222,49 +222,50 @@
     (function () {
       const data = window.PORTFOLIO_DATA;
       if (!data) return;
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
       window.renderDrivefolioDistrict = function (tab, container) {
         if (!container) return;
         if (tab === 'projects') {
           container.innerHTML = `<div class="df-directory-grid">${data.projects.map(p => `
             <div class="df-dir-card">
-              <div class="df-dir-thumb"><img src="${p.webp || p.img}" alt="${p.title}" loading="lazy" /></div>
-              <span class="df-dir-kicker">${p.badge}</span>
-              <h4>${p.title}</h4>
-              <p>${p.shortDesc}</p>
+              <div class="df-dir-thumb"><img src="${esc(p.webp || p.img)}" alt="${esc(p.title)}" loading="lazy" /></div>
+              <span class="df-dir-kicker">${esc(p.badge)}</span>
+              <h4>${esc(p.title)}</h4>
+              <p>${esc(p.shortDesc)}</p>
               <div style="display:flex;gap:8px;margin-top:auto;padding-top:8px;">
-                <a href="project.html?id=${p.id}" class="df-action-btn primary">Case Study</a>
-                ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="df-action-btn secondary">Live Site</a>` : ''}
+                <a href="project.html?id=${encodeURIComponent(p.id)}" class="df-action-btn primary">Case Study</a>
+                ${p.liveUrl ? `<a href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="df-action-btn secondary">Live Site</a>` : ''}
               </div>
             </div>
           `).join('')}</div>`;
         } else if (tab === 'stories') {
           container.innerHTML = `<div class="df-directory-grid">${data.stories.map(s => `
             <div class="df-dir-card">
-              <div class="df-dir-thumb"><img src="${s.webp || s.img}" alt="${s.title}" loading="lazy" /></div>
-              <span class="df-dir-kicker">${s.location} • ${s.date}</span>
-              <h4>${s.title}</h4>
-              <p>${s.excerpt}</p>
+              <div class="df-dir-thumb"><img src="${esc(s.webp || s.img)}" alt="${esc(s.title)}" loading="lazy" /></div>
+              <span class="df-dir-kicker">${esc(s.location)} • ${esc(s.date)}</span>
+              <h4>${esc(s.title)}</h4>
+              <p>${esc(s.excerpt)}</p>
               <div style="margin-top:auto;padding-top:8px;">
-                <a href="article.html?id=${s.id}" class="df-action-btn primary">Read Story</a>
+                <a href="article.html?id=${encodeURIComponent(s.id)}" class="df-action-btn primary">Read Story</a>
               </div>
             </div>
           `).join('')}</div>`;
         } else if (tab === 'journey') {
           container.innerHTML = `<div class="df-directory-grid">
-            ${data.experience.map(e => `<div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">${e.period}</span><h4>${e.role} — ${e.company}</h4><p>${e.description}</p></div>`).join('')}
-            ${data.education.map(ed => `<div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">${ed.period} • ${ed.gpa}</span><h4>${ed.degree}</h4><p>${ed.institution}. ${ed.description}</p></div>`).join('')}
-            <div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">Credentials</span><h4>Certifications &amp; CV</h4><p>${data.certifications.map(c => c.name).join(' · ')}</p><a href="${data.meta.resumeUrl}" download class="df-action-btn primary" style="margin-top:auto;">Download CV</a></div>
+            ${data.experience.map(e => `<div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">${esc(e.period)}</span><h4>${esc(e.role)} — ${esc(e.company)}</h4><p>${esc(e.description)}</p></div>`).join('')}
+            ${data.education.map(ed => `<div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">${esc(ed.period)} • ${esc(ed.gpa)}</span><h4>${esc(ed.degree)}</h4><p>${esc(ed.institution)}. ${esc(ed.description)}</p></div>`).join('')}
+            <div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">Credentials</span><h4>Certifications &amp; CV</h4><p>${data.certifications.map(c => esc(c.name)).join(' · ')}</p><a href="${esc(data.meta.resumeUrl)}" download class="df-action-btn primary" style="margin-top:auto;">Download CV</a></div>
           </div>`;
         } else if (tab === 'contact') {
           container.innerHTML = `<div class="df-directory-grid">
-            <div class="df-dir-card"><h4>Direct Email</h4><p>${data.meta.email}</p><a href="mailto:${data.meta.email}" class="df-action-btn primary">Send Email</a></div>
-            <div class="df-dir-card"><h4>Phone &amp; WhatsApp</h4><p>${data.meta.phone}</p><a href="${data.meta.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="df-action-btn primary">Open WhatsApp</a></div>
+            <div class="df-dir-card"><h4>Direct Email</h4><p>${esc(data.meta.email)}</p><a href="mailto:${esc(data.meta.email)}" class="df-action-btn primary">Send Email</a></div>
+            <div class="df-dir-card"><h4>Phone &amp; WhatsApp</h4><p>${esc(data.meta.phone)}</p><a href="${esc(data.meta.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="df-action-btn primary">Open WhatsApp</a></div>
             <div class="df-dir-card"><h4>Contact Form</h4><p>Open the full validated contact form on the main portfolio.</p><a href="index.html#contact" class="df-action-btn primary">Go to Contact Section</a></div>
           </div>`;
         } else {
           container.innerHTML = `<div class="df-directory-grid">
-            ${data.expertise.map(ex => `<div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">EXPERTISE ${ex.code}</span><h4>${ex.title}</h4><p>${ex.summary}</p></div>`).join('')}
+            ${data.expertise.map(ex => `<div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">${esc(ex.code)}</span><h4>${esc(ex.title)}</h4><p>${esc(ex.summary)}</p></div>`).join('')}
             <div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">FULL PROFILE</span><h4>About &amp; Technical Stack</h4><p>View complete biography, engineering philosophy, and full 7-category technical stack on the main portfolio.</p><a href="index.html#about" class="df-action-btn primary">Open Main Portfolio</a></div>
           </div>`;
         }
@@ -274,19 +275,19 @@
       if (fallbackGrid) {
         fallbackGrid.innerHTML = data.projects.map(p => `
           <div class="df-dir-card">
-            <span style="font-family:var(--df-font-mono);font-size:0.7rem;color:#60A5FA;">${p.badge}</span>
-            <h4>${p.title}</h4>
-            <p>${p.shortDesc}</p>
+            <span style="font-family:var(--df-font-mono);font-size:0.7rem;color:#60A5FA;">${esc(p.badge)}</span>
+            <h4>${esc(p.title)}</h4>
+            <p>${esc(p.shortDesc)}</p>
             <div style="display:flex;gap:8px;margin-top:auto;padding-top:8px;">
-              <a href="project.html?id=${p.id}" class="df-action-btn primary">Case Study</a>
-              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="df-action-btn secondary">Live</a>` : ''}
+              <a href="project.html?id=${encodeURIComponent(p.id)}" class="df-action-btn primary">Case Study</a>
+              ${p.liveUrl ? `<a href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="df-action-btn secondary">Live</a>` : ''}
             </div>
           </div>
         `).join('') + `
           <div class="df-dir-card"><span>NORTH HUB</span><h4>About &amp; Technical Stack</h4><p>Explore background, philosophy, expertise &amp; stack.</p><a href="index.html#about" class="df-action-btn primary">View About</a></div>
           <div class="df-dir-card"><span>EAST HUB</span><h4>9 Visual Stories</h4><p>Jakarta street &amp; golden hour photography.</p><a href="index.html#stories" class="df-action-btn primary">View Stories</a></div>
           <div class="df-dir-card"><span>SOUTH HUB</span><h4>Experience &amp; Education</h4><p>Informa Markets, Pamerindo, Gunadarma &amp; CV.</p><a href="index.html#experience" class="df-action-btn primary">View Journey</a></div>
-          <div class="df-dir-card"><span>WEST HUB</span><h4>Contact &amp; Inquiry</h4><p>${data.meta.email} • ${data.meta.phone}</p><a href="index.html#contact" class="df-action-btn primary">Contact</a></div>
+          <div class="df-dir-card"><span>WEST HUB</span><h4>Contact &amp; Inquiry</h4><p>${esc(data.meta.email)} • ${esc(data.meta.phone)}</p><a href="index.html#contact" class="df-action-btn primary">Contact</a></div>
         `;
       }
 

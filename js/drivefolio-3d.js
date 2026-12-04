@@ -3,7 +3,7 @@
    100% Fullscreen 3D World (Zero Page Scroll)
    - Main Circular Project Circuit Island (12 Case Study Billboards, 3 per Quadrant)
    - 4 Grand Ocean Bridges (North, East, South, West)
-   - 4 Dedicated Satellite Islands ("Ke Tempat Lain"):
+   - 4 Dedicated Satellite Islands (North, East, South, West):
        * NORTH ISLAND: About, Services & Tech Stack Lab
        * EAST ISLAND:  Jakarta Visual Stories & Photography Vista (9 Stories)
        * SOUTH ISLAND: Career Journey, Universitas Gunadarma & Certifications Hall
@@ -53,7 +53,7 @@
       badge: 'Autonomous AI & Observability',
       title: 'NexusAgent & PamerAi Ecosystem',
       subtitle: 'FastAPI • Python 3.10+ • ReAct Loop • Cost Tracker ($/Rp)',
-      desc: 'End-to-end AI engineering platform featuring an autonomous ReAct agent, live token expense tracking in USD & IDR, developer copilot, and WhatsApp RAG assistant.',
+      desc: 'AI engineering workspace featuring a ReAct reasoning agent, live token expense tracking in USD & IDR, desktop companion, and WhatsApp RAG assistant.',
       img: 'assets/images/project-nexusagent.png',
       url: null,
       tags: ['FastAPI', 'Python 3.10+', 'ReAct AI', 'SQLite & Chart.js', 'WhatsApp Bot'],
@@ -96,7 +96,7 @@
       title: 'Enterprise IoT Remote Hub',
       subtitle: 'Sub-200ms WebSocket Hub • Kotlin Android & Windows Kiosks',
       desc: 'Low-latency device administration hub providing real-time WebSocket health telemetry and remote control for 30+ Android tablets and Windows event kiosks.',
-      img: 'assets/images/project-monitor-tablet.png',
+      img: 'assets/images/project-monitor-tablet-2.png',
       url: null,
       tags: ['WebSocket', 'FastAPI', 'Kotlin', 'Fleet Telemetry'],
       accent: '#10B981'
@@ -205,12 +205,18 @@
       : null;
     return {
       ...stop,
-      img: liveData ? liveData.img : stop.img,
+      title: liveData ? liveData.title : stop.title,
+      badge: liveData ? liveData.badge : stop.badge,
+      subtitle: liveData ? liveData.metaLine : stop.subtitle,
+      desc: liveData ? liveData.shortDesc : stop.desc,
+      tags: liveData ? liveData.tags : stop.tags,
+      url: liveData ? liveData.liveUrl : stop.url,
+      img: liveData ? (liveData.webp || liveData.img) : stop.img,
       angle: (PROJECT_Angles_Deg[idx] * Math.PI) / 180
     };
   });
 
-  // 4 Satellite Island Hubs ("Ke Tempat Lain" across the 4 Ocean Bridges!)
+  // 4 Satellite Island Hubs across the 4 Ocean Bridges
   const SATELLITE_ISLANDS = [
     {
       id: 'north-about-island',
@@ -626,7 +632,7 @@
       stopObjects.push(so);
     });
 
-    // 2. 4 Satellite Island Portal Landmarks ("Ke Tempat Lain")
+    // 2. 4 Satellite Island Portal Landmarks
     SATELLITE_ISLANDS.forEach((satStop, idx) => {
       const globalIdx = PROJECT_STOPS.length + idx;
       const so = createBillboardStopObject(
@@ -1585,7 +1591,7 @@
         });
       }
 
-      // Bind Multi-Island Destination Buttons ("Ke Tempat Lain")
+      // Bind Multi-Island Destination Buttons
       document.querySelectorAll('[data-district-open]').forEach(btn => {
         btn.addEventListener('click', () => {
           const distKey = btn.getAttribute('data-district-open');

@@ -132,6 +132,7 @@
     (function () {
       const data = window.PORTFOLIO_DATA;
       if (!data) return;
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id') || 'pamerindo';
       const project = data.projects.find(p => p.id === id) || data.projects[0];
@@ -146,8 +147,8 @@
       document.getElementById('cs-title').textContent = project.title;
       document.getElementById('cs-subtitle').textContent = project.shortDesc;
       document.getElementById('cs-meta').innerHTML = `
-        <span>Category: ${project.categoryLabel}</span>
-        <span>Context: ${project.metaLine}</span>
+        <span>Category: ${esc(project.categoryLabel)}</span>
+        <span>Context: ${esc(project.metaLine)}</span>
       `;
 
       const cs = project.caseStudy || {};
@@ -163,18 +164,18 @@
       document.getElementById('cs-screenshots').innerHTML = shots.map(s => `
         <figure class="case-shot" style="margin: 0;">
           <picture>
-            ${s.webp ? `<source srcset="${s.webp}" type="image/webp" />` : ''}
-            <img src="${s.src}" alt="${s.caption || project.title}" loading="lazy" />
+            ${s.webp ? `<source srcset="${esc(s.webp)}" type="image/webp" />` : ''}
+            <img src="${esc(s.src)}" alt="${esc(s.caption || project.title)}" loading="lazy" />
           </picture>
-          <figcaption>${s.caption || project.title}</figcaption>
+          <figcaption>${esc(s.caption || project.title)}</figcaption>
         </figure>
       `).join('');
 
-      document.getElementById('cs-tags').innerHTML = project.tags.map(t => `<span class="stack-pill">${t}</span>`).join('');
+      document.getElementById('cs-tags').innerHTML = project.tags.map(t => `<span class="stack-pill">${esc(t)}</span>`).join('');
 
       const links = [];
       if (project.liveUrl) {
-        links.push(`<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Live Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`);
+        links.push(`<a href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Live Website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`);
       } else {
         links.push(`<p style="font-size: 0.86rem; color: var(--text-on-light-muted); margin: 0;">Live Website: Private / internal deployment.</p>`);
       }
@@ -183,7 +184,7 @@
       document.getElementById('cs-related').innerHTML = data.projects
         .filter(p => p.id !== project.id)
         .slice(0, 5)
-        .map(p => `<a href="project.html?id=${p.id}" class="card-action-link">${p.title} <i class="fa-solid fa-arrow-right"></i></a>`)
+        .map(p => `<a href="project.html?id=${encodeURIComponent(p.id)}" class="card-action-link">${esc(p.title)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`)
         .join('');
     })();
   </script>
