@@ -266,7 +266,7 @@
         } else {
           container.innerHTML = `<div class="df-directory-grid">
             ${data.expertise.map(ex => `<div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">${esc(ex.code)}</span><h4>${esc(ex.title)}</h4><p>${esc(ex.summary)}</p></div>`).join('')}
-            <div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">FULL PROFILE</span><h4>About &amp; Technical Stack</h4><p>View complete biography, engineering philosophy, and full 7-category technical stack on the main portfolio.</p><a href="index.html#about" class="df-action-btn primary">Open Main Portfolio</a></div>
+            <div class="df-dir-card"><span style="color:#60A5FA;font-size:0.72rem;">FULL PROFILE</span><h4>Services &amp; Capabilities</h4><p>View freelance services, SaaS builds, and technical stack on the main portfolio.</p><a href="index.html#services" class="df-action-btn primary">Open Main Portfolio</a></div>
           </div>`;
         }
       };
@@ -284,8 +284,8 @@
             </div>
           </div>
         `).join('') + `
-          <div class="df-dir-card"><span>NORTH HUB</span><h4>About &amp; Technical Stack</h4><p>Explore background, philosophy, expertise &amp; stack.</p><a href="index.html#about" class="df-action-btn primary">View About</a></div>
-          <div class="df-dir-card"><span>EAST HUB</span><h4>9 Visual Stories</h4><p>Jakarta street &amp; golden hour photography.</p><a href="index.html#stories" class="df-action-btn primary">View Stories</a></div>
+          <div class="df-dir-card"><span>NORTH HUB</span><h4>Services &amp; Technical Stack</h4><p>Explore freelance services, SaaS builds &amp; stack.</p><a href="index.html#services" class="df-action-btn primary">View Services</a></div>
+          <div class="df-dir-card"><span>EAST HUB</span><h4>9 Visual Stories</h4><p>Jakarta street &amp; golden hour photography.</p><a href="stories.html" class="df-action-btn primary">View Stories</a></div>
           <div class="df-dir-card"><span>SOUTH HUB</span><h4>Experience &amp; Education</h4><p>Informa Markets, Pamerindo, Gunadarma &amp; CV.</p><a href="index.html#experience" class="df-action-btn primary">View Journey</a></div>
           <div class="df-dir-card"><span>WEST HUB</span><h4>Contact &amp; Inquiry</h4><p>${esc(data.meta.email)} • ${esc(data.meta.phone)}</p><a href="index.html#contact" class="df-action-btn primary">Contact</a></div>
         `;

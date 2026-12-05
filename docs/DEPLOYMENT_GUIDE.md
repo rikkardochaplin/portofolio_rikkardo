@@ -9,23 +9,19 @@
 ## 1. Pre-Deployment Verification Checklist
 
 Before deploying to production:
-1. Run content integrity check:
-   ```bash
-   python docs/verify_content_integrity.py
-   ```
-2. Verify JavaScript syntax:
+1. Verify JavaScript syntax:
    ```bash
    node --check js/data.js
    node --check js/main.js
    node --check js/drivefolio-3d.js
    ```
-3. Confirm key static files exist at repository root:
-   - `index.html`, `project.html`, `article.html`, `drivefolio.html`, `404.html`
+2. Confirm key static files exist at repository root:
+   - `index.html`, `stories.html`, `project.html`, `article.html`, `drivefolio.html`, `404.html`
    - `css/style.css`, `css/drivefolio.css`
    - `js/data.js`, `js/main.js`, `js/drivefolio-3d.js`
    - `assets/images/` (PNGs + `webp/`), `Photo/` (JPEGs + `webp/`), `assets/data/Rikkardo L. Tobing - Resume.pdf`
    - `robots.txt`, `sitemap.xml`, `vercel.json`
-4. **Environment Variables:** None required (100% static frontend). Contact form posts via FormSubmit AJAX to `rikkardotobing1@gmail.com` with `mailto:` fallback.
+3. **Environment Variables:** None required (100% static frontend). Contact form posts via FormSubmit AJAX to `rikkardotobing1@gmail.com` with `mailto:` fallback.
 
 ---
 

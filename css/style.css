@@ -34,9 +34,9 @@
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Spacing & Geometry (Compact Architectural Minimalism) */
-  --container-max: 1240px;
-  --section-pad: clamp(32px, 3.6vw, 52px);
+  /* Spacing & Geometry (Generous Editorial Whitespace) */
+  --container-max: 1200px;
+  --section-pad: clamp(56px, 6.2vw, 84px);
   --radius-xs: 2px;
   --radius-sm: 3px;
   --radius-md: 4px;
@@ -155,25 +155,15 @@ ul {
   color: var(--text-on-dark);
 }
 
-.section-midnight {
-  background-color: var(--navy-midnight);
-  color: var(--text-on-dark);
-}
-
 .section-offwhite {
   background-color: var(--off-white);
   color: var(--text-on-light);
 }
 
-.section-white {
-  background-color: var(--pure-white);
-  color: var(--text-on-light);
-}
-
 /* Editorial Section Headers */
 .section-header {
-  max-width: 780px;
-  margin-bottom: clamp(16px, 2.1vw, 24px);
+  max-width: 740px;
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
 
 /* Quiet Archival Overline — replaces boxy AI pills */
@@ -200,13 +190,11 @@ ul {
   opacity: 0.6;
 }
 
-.section-dark .section-kicker,
-.section-midnight .section-kicker {
+.section-dark .section-kicker {
   color: var(--text-on-dark-subtle);
 }
 
-.section-offwhite .section-kicker,
-.section-white .section-kicker {
+.section-offwhite .section-kicker {
   color: var(--muted-gray);
 }
 
@@ -217,13 +205,11 @@ ul {
   margin-bottom: 8px;
 }
 
-.section-dark .section-title,
-.section-midnight .section-title {
+.section-dark .section-title {
   color: var(--text-on-dark);
 }
 
-.section-offwhite .section-title,
-.section-white .section-title {
+.section-offwhite .section-title {
   color: var(--text-on-light);
 }
 
@@ -240,8 +226,7 @@ ul {
   color: var(--electric-blue);
 }
 
-.section-offwhite .accent-blue,
-.section-white .accent-blue {
+.section-offwhite .accent-blue {
   color: var(--electric-blue-hover);
 }
 
@@ -251,13 +236,11 @@ ul {
   margin-bottom: 0;
 }
 
-.section-dark .section-lead,
-.section-midnight .section-lead {
+.section-dark .section-lead {
   color: var(--text-on-dark-muted);
 }
 
-.section-offwhite .section-lead,
-.section-white .section-lead {
+.section-offwhite .section-lead {
   color: var(--text-on-light-muted);
 }
 
@@ -337,7 +320,6 @@ ul {
 
 /* Light surfaces: crisp obsidian primary button */
 .section-offwhite .btn-primary,
-.section-white .btn-primary,
 .case-body-section .btn-primary {
   background-color: var(--navy-deep);
   color: var(--pure-white);
@@ -345,7 +327,6 @@ ul {
 }
 
 .section-offwhite .btn-primary:hover,
-.section-white .btn-primary:hover,
 .case-body-section .btn-primary:hover {
   background-color: var(--electric-blue-hover);
   border-color: var(--electric-blue-hover);
@@ -372,17 +353,6 @@ ul {
   color: var(--pure-white);
   border-color: var(--electric-blue);
   background-color: rgba(59, 130, 246, 0.08);
-}
-
-.btn-secondary-light {
-  background-color: var(--pure-white);
-  color: var(--text-on-light);
-  border-color: var(--border-light);
-}
-
-.btn-secondary-light:hover {
-  border-color: var(--navy-deep);
-  color: var(--navy-deep);
 }
 
 /* ── Navigation Bar ── */
@@ -566,8 +536,8 @@ ul {
 .hero-section {
   background-color: var(--navy-deep);
   color: var(--text-on-dark);
-  padding-top: clamp(76px, 5.5vw, 88px);
-  padding-bottom: clamp(24px, 2.6vw, 36px);
+  padding-top: clamp(92px, 7.5vw, 118px);
+  padding-bottom: clamp(40px, 4.5vw, 60px);
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--border-dark);
@@ -610,6 +580,14 @@ ul {
 
 .hero-dateline-sep {
   opacity: 0.35;
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  flex-shrink: 0;
 }
 
 .hero-name {
@@ -817,96 +795,67 @@ ul {
   color: var(--text-on-dark-subtle);
 }
 
-/* ── SECTION 02: ABOUT ME (Warm Editorial Light — Hairline Grid) ── */
-.about-editorial-grid {
+/* ── SECTION 02: SERVICES & CAPABILITIES (Off White Hairline Grid) ── */
+.services-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
-  gap: clamp(28px, 5vw, 60px);
-  align-items: start;
-}
-
-.about-summary-box {
-  border-top: 2px solid var(--navy-deep);
-  padding-top: 20px;
-}
-
-.about-summary-box p {
-  color: var(--text-on-light-body);
-  font-size: 1.02rem;
-  line-height: 1.78;
-}
-
-.about-highlights-list {
-  list-style: none;
-  display: grid;
-  margin-top: 20px;
-  border-top: 1px solid var(--border-light);
-}
-
-.about-highlights-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: var(--text-on-light-body);
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.about-highlights-list i {
-  color: var(--electric-blue-hover);
-  margin-top: 4px;
-  font-size: 0.8rem;
-}
-
-/* Hairline Architectural Matrix — Zero boxy AI icon cards */
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.pillars-grid-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
   border-top: 2px solid var(--navy-deep);
   border-left: 1px solid var(--border-light);
 }
 
-.pillar-card {
+.service-card {
   background: var(--pure-white);
   border-right: 1px solid var(--border-light);
   border-bottom: 1px solid var(--border-light);
-  padding: 15px 18px;
+  padding: clamp(22px, 2.8vw, 30px);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  transition: background-color var(--transition);
+  gap: 10px;
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
-.pillar-card:hover {
+.service-card:hover {
   background: #FFFFFF;
+  border-bottom-color: var(--electric-blue);
 }
 
-.pillar-num {
+.service-num {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   color: var(--electric-blue-hover);
-  margin-bottom: 4px;
 }
 
-.pillar-card h3 {
-  font-size: 1.06rem;
-  margin-bottom: 4px;
+.service-card h3 {
+  font-size: 1.18rem;
   color: var(--text-on-light);
+  margin: 0;
 }
 
-.pillar-card p {
-  font-size: 0.88rem;
-  line-height: 1.62;
+.service-card p {
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: var(--text-on-light-muted);
-  margin-bottom: 0;
+  margin: 0 0 6px;
+  flex: 1;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.service-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-on-light-body);
+  background: var(--off-white);
+  border: 1px solid var(--border-light);
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
 }
 
 .card-action-link {
@@ -937,177 +886,6 @@ ul {
   transform: translateX(4px);
 }
 
-/* ── SECTION 03: ENGINEERING PHILOSOPHY (Deep Navy Swiss Ledger) ── */
-.philosophy-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
-  gap: clamp(32px, 5vw, 60px);
-  align-items: start;
-}
-
-.philosophy-diagram-card {
-  border-top: 1px solid var(--border-dark-strong);
-  border-bottom: 1px solid var(--border-dark);
-  padding: 20px 0;
-}
-
-.philosophy-diagram-caption {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--text-on-dark-subtle);
-  margin-top: 12px;
-  margin-bottom: 0;
-}
-
-.principles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border-dark-strong);
-  border-left: 1px solid var(--border-dark);
-}
-
-.principle-card {
-  background: transparent;
-  border-right: 1px solid var(--border-dark);
-  border-bottom: 1px solid var(--border-dark);
-  padding: 16px 18px;
-  transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out), transform 0.28s var(--ease-out);
-}
-
-.principle-card:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(96, 165, 250, 0.35);
-  transform: translateY(-2px);
-}
-
-.principle-num {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  color: var(--electric-blue-light);
-  display: inline-block;
-  margin-bottom: 10px;
-}
-
-.principle-card h3 {
-  font-size: 1.08rem;
-  color: var(--pure-white);
-  margin-bottom: 8px;
-}
-
-.principle-card p {
-  font-size: 0.89rem;
-  color: var(--text-on-dark-muted);
-  margin: 0;
-  line-height: 1.65;
-}
-
-/* ── SECTION 04: CORE EXPERTISE (Pure White Editorial Ledger) ── */
-.expertise-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 32px;
-}
-
-.expertise-card {
-  background: transparent;
-  border-top: 2px solid var(--navy-deep);
-  padding: 14px 0 4px;
-}
-
-.expertise-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 10px;
-}
-
-.expertise-code {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  font-weight: 500;
-  color: var(--muted-gray);
-}
-
-.expertise-card h3 {
-  font-size: 1.28rem;
-  color: var(--text-on-light);
-  margin-bottom: 8px;
-}
-
-.expertise-card p {
-  font-size: 0.92rem;
-  color: var(--text-on-light-muted);
-  margin-bottom: 14px;
-}
-
-.expertise-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px 18px;
-  border-top: 1px solid var(--border-light);
-  padding-top: 14px;
-}
-
-.expertise-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 0.86rem;
-  color: var(--text-on-light-body);
-}
-
-.expertise-list li::before {
-  content: "—";
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted-gray);
-}
-
-/* ── SECTION 05: TECHNICAL STACK (Off White — Leica Spec Sheet Matrix) ── */
-.stack-ledger {
-  border-top: 2px solid var(--navy-deep);
-}
-
-.stack-row {
-  display: grid;
-  grid-template-columns: 245px minmax(0, 1fr);
-  gap: 10px 24px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.stack-row-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.stack-row-head i {
-  color: var(--electric-blue-hover);
-  font-size: 0.88rem;
-  width: 18px;
-}
-
-.stack-row-head h3 {
-  font-size: 0.96rem;
-  font-weight: 600;
-  margin: 0;
-  color: var(--text-on-light);
-}
-
-.stack-row-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  align-items: center;
-}
-
 .stack-pill {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -1125,7 +903,7 @@ ul {
   color: var(--navy-deep);
 }
 
-/* Inline helpers kept for project.html aside */
+/* Helpers kept for project.html aside */
 .stack-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1138,13 +916,6 @@ ul {
   gap: 6px;
 }
 
-.card-actions-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-
 /* ── SECTION 06: SELECTED PROJECTS (Deep Navy Exhibition Plates) ── */
 .catalog-header {
   display: flex;
@@ -1152,8 +923,8 @@ ul {
   align-items: flex-end;
   justify-content: space-between;
   gap: 18px;
-  margin-bottom: 26px;
-  padding-bottom: 14px;
+  margin-bottom: clamp(24px, 3vw, 34px);
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--border-dark);
 }
 
@@ -1218,7 +989,7 @@ ul {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 24px;
 }
 
 .project-card {
@@ -1237,8 +1008,7 @@ ul {
   box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.65);
 }
 
-.project-card.is-hidden,
-.project-card.is-compact-hidden {
+.project-card.is-hidden {
   display: none;
 }
 
@@ -1264,11 +1034,11 @@ ul {
 }
 
 .project-card-body {
-  padding: 13px 15px 15px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 6px;
+  gap: 8px;
 }
 
 .project-meta {
@@ -1350,15 +1120,8 @@ ul {
   box-shadow: var(--shadow-light-md);
 }
 
-.story-card.is-hidden,
-.story-card.is-compact-hidden {
+.story-card.is-hidden {
   display: none;
-}
-
-.btn-private-badge {
-  opacity: 0.6;
-  cursor: not-allowed;
-  pointer-events: none;
 }
 
 .story-media {
@@ -1461,86 +1224,17 @@ ul {
   border-top: 1px solid var(--border-light);
 }
 
-/* ── SECTION 08: 3D DRIVEFOLIO SHOWCASE (Midnight Blue) ── */
-.drivefolio-showcase-card {
-  background: var(--navy-deep);
-  border: 1px solid var(--border-dark-strong);
-  border-radius: var(--radius-md);
-  padding: clamp(24px, 3.2vw, 36px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-  gap: clamp(24px, 3.5vw, 44px);
-  align-items: center;
-}
-
-.drivefolio-features-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px 18px;
-  margin: 18px 0 24px;
-}
-
-.drivefolio-features-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
-  color: var(--text-on-dark-muted);
-}
-
-.drivefolio-features-list i {
-  color: var(--electric-blue-light);
-}
-
-.drivefolio-map-preview {
-  background: var(--navy-midnight);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-xs);
-  padding: 18px;
-}
-
-.island-nodes-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.island-node {
-  background: var(--navy-deep);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-xs);
-  padding: 11px 12px;
-}
-
-.island-node span {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  color: var(--text-on-dark-subtle);
-  margin-bottom: 3px;
-}
-
-.island-node strong {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--pure-white);
-}
-
-/* ── SECTION 09: PROFESSIONAL EXPERIENCE (Pure White Ledger) ── */
+/* ── SECTION 04: EXPERIENCE & CREDENTIALS (Off White Ledger) ── */
 .experience-timeline {
   border-top: 2px solid var(--navy-deep);
-  max-width: 1040px;
 }
 
 .timeline-item {
   border-bottom: 1px solid var(--border-light);
-  padding: 16px 0;
+  padding: 22px 0;
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
-  gap: 20px;
+  gap: 24px;
   transition: padding-left 0.3s var(--ease-out), border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
 }
 
@@ -1559,7 +1253,7 @@ ul {
 }
 
 .timeline-org {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--text-on-light);
 }
@@ -1570,161 +1264,60 @@ ul {
 }
 
 .timeline-content h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--text-on-light);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .timeline-content p {
   font-size: 0.94rem;
   color: var(--text-on-light-body);
-  margin-bottom: 14px;
-}
-
-.timeline-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.timeline-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  background: var(--off-white);
-  border: 1px solid var(--border-light);
-  color: var(--text-on-light-body);
-  padding: 3px 9px;
-  border-radius: var(--radius-xs);
-}
-
-/* ── SECTION 10: EDUCATION & CERTIFICATIONS (Off White) ── */
-.edu-cert-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 32px;
-  align-items: start;
-}
-
-.edu-stack {
-  display: grid;
-  gap: 16px;
-}
-
-.edu-card {
-  background: var(--pure-white);
-  border: 1px solid var(--border-light);
-  border-top: 2px solid var(--navy-deep);
-  border-radius: var(--radius-xs);
-  padding: 15px 18px;
-}
-
-.edu-top {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.edu-period {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--electric-blue-hover);
-}
-
-.edu-gpa {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text-on-light);
-  background: var(--off-white);
-  border: 1px solid var(--border-light);
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
-}
-
-.edu-card h3 {
-  font-size: 1.08rem;
-  color: var(--text-on-light);
-  margin-bottom: 4px;
-}
-
-.edu-inst {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--muted-gray);
-  margin-bottom: 8px;
-}
-
-.edu-badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-on-light-body);
-  background: var(--off-white);
-  border: 1px solid var(--border-light);
-  padding: 3px 9px;
-  border-radius: var(--radius-xs);
-  margin-bottom: 10px;
-}
-
-.edu-card p {
-  font-size: 0.88rem;
-  color: var(--text-on-light-body);
   margin: 0;
+  max-width: 720px;
 }
 
-.certs-panel {
-  background: var(--pure-white);
-  border: 1px solid var(--border-light);
-  border-top: 2px solid var(--navy-deep);
-  border-radius: var(--radius-xs);
-  padding: 15px 18px;
-}
-
-.certs-panel h3 {
-  font-size: 1.12rem;
-  margin-bottom: 14px;
-}
-
-.certs-grid {
+.credentials-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 28px 40px;
+  margin-top: clamp(28px, 3.6vw, 44px);
+  padding-top: clamp(24px, 3vw, 34px);
+  border-top: 1px solid var(--border-light);
 }
 
-.cert-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 12px 13px;
-  background: var(--off-white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-xs);
-  transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out);
-}
-
-.cert-item:hover {
-  transform: translateX(3px);
-  border-color: var(--electric-blue);
-}
-
-.cert-item i {
-  color: var(--electric-blue-hover);
-  margin-top: 3px;
-  font-size: 0.88rem;
-}
-
-.cert-item strong {
+.credential-label {
   display: block;
-  font-size: 0.86rem;
-  color: var(--text-on-light);
-}
-
-.cert-item span {
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-gray);
+  margin-bottom: 14px;
+}
+
+.credential-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.credential-list-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.credential-list li strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-on-light);
+  margin-bottom: 2px;
+}
+
+.credential-list li span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   color: var(--muted-gray);
 }
 
@@ -2199,27 +1792,9 @@ a.contact-channel-card:hover .contact-channel-val {
   color: var(--text-on-light-body);
 }
 
-.story-quote {
-  margin: 26px 0;
-  padding: 18px 22px;
-  background: var(--pure-white);
-  border-left: 2px solid var(--navy-deep);
-  border-top: 1px solid var(--border-light);
-  border-right: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
-  font-family: var(--font-serif);
-  font-size: 1.32rem;
-  font-style: italic;
-  color: var(--text-on-light);
-}
-
 /* ── Subtle Editorial Motion & Scroll Reveal ── */
-.pillar-card:hover,
-.expertise-card:hover,
-.edu-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px -16px rgba(11, 17, 32, 0.12);
-  border-color: rgba(59, 130, 246, 0.42);
+.service-card:hover {
+  box-shadow: 0 12px 26px -16px rgba(11, 17, 32, 0.08);
 }
 
 /* Hero Entry Choreography */
@@ -2281,14 +1856,9 @@ html.js-ready [data-reveal].revealed {
   transform: translateY(0);
 }
 
-html.js-ready .pillars-grid-2 .pillar-card,
-html.js-ready .principles-grid .principle-card,
-html.js-ready .expertise-grid .expertise-card,
-html.js-ready .stack-ledger .stack-row,
+html.js-ready .services-grid .service-card,
 html.js-ready .experience-timeline .timeline-item,
-html.js-ready .edu-stack .edu-card,
-html.js-ready .certs-grid .cert-item,
-html.js-ready .island-nodes-grid .island-node,
+html.js-ready .credentials-strip .credential-block,
 html.js-ready .projects-grid .project-card,
 html.js-ready .stories-grid .story-card {
   opacity: 0;
@@ -2303,37 +1873,13 @@ html.js-ready .stories-grid .story-card {
   transition-delay: calc(var(--stagger-i, 0) * 55ms);
 }
 
-html.js-ready .revealed .pillar-card,
-html.js-ready .revealed .principle-card,
-html.js-ready .revealed .expertise-card,
-html.js-ready .revealed .stack-row,
+html.js-ready .revealed .service-card,
 html.js-ready .revealed .timeline-item,
-html.js-ready .revealed .edu-card,
-html.js-ready .revealed .cert-item,
-html.js-ready .drivefolio-showcase-card.revealed .island-node,
+html.js-ready .revealed .credential-block,
 html.js-ready .projects-grid.revealed .project-card,
 html.js-ready .stories-grid.revealed .story-card {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* SVG Architecture Diagram Line-Draw */
-.philosophy-diagram-card svg rect,
-.philosophy-diagram-card svg line {
-  transition: stroke-dashoffset 0.9s var(--ease-out), stroke 0.3s var(--ease-out);
-}
-
-.philosophy-diagram-card:hover svg .circuit-node {
-  stroke: rgba(96, 165, 250, 0.45);
-}
-
-html.js-ready .philosophy-diagram-card svg line {
-  stroke-dasharray: 42;
-  stroke-dashoffset: 42;
-}
-
-html.js-ready [data-reveal].revealed .philosophy-diagram-card svg line {
-  stroke-dashoffset: 0;
 }
 
 /* Filter & Expand Entrance */
@@ -2361,16 +1907,10 @@ html.js-ready [data-reveal].revealed .philosophy-diagram-card svg line {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .circuit-pulse { display: none; }
   html.js-ready [data-reveal],
-  html.js-ready .pillars-grid-2 .pillar-card,
-  html.js-ready .principles-grid .principle-card,
-  html.js-ready .expertise-grid .expertise-card,
-  html.js-ready .stack-ledger .stack-row,
+  html.js-ready .services-grid .service-card,
   html.js-ready .experience-timeline .timeline-item,
-  html.js-ready .edu-stack .edu-card,
-  html.js-ready .certs-grid .cert-item,
-  html.js-ready .island-nodes-grid .island-node,
+  html.js-ready .credentials-strip .credential-block,
   html.js-ready .projects-grid .project-card,
   html.js-ready .stories-grid .story-card {
     opacity: 1;
@@ -2380,7 +1920,6 @@ html.js-ready [data-reveal].revealed .philosophy-diagram-card svg line {
 
 /* ── Responsive Breakpoints ── */
 @media (max-width: 1120px) {
-  .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects-grid,
   .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -2391,13 +1930,9 @@ html.js-ready [data-reveal].revealed .philosophy-diagram-card svg line {
   .nav-toggle { display: inline-flex; }
 
   .hero-grid,
-  .about-editorial-grid,
-  .philosophy-layout,
-  .drivefolio-showcase-card,
-  .edu-cert-grid,
+  .credentials-strip,
   .contact-grid,
-  .case-layout,
-  .stack-row {
+  .case-layout {
     grid-template-columns: 1fr;
   }
 
@@ -2405,7 +1940,6 @@ html.js-ready [data-reveal].revealed .philosophy-diagram-card svg line {
     max-width: 560px;
   }
 
-  .expertise-grid { grid-template-columns: 1fr; }
   .timeline-item { grid-template-columns: 1fr; gap: 8px; }
   .case-aside-card { position: static; }
 }
@@ -2416,25 +1950,19 @@ html.js-ready [data-reveal].revealed .philosophy-diagram-card svg line {
   }
 
   .hero-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pillars-grid,
-  .pillars-grid-2,
-  .principles-grid,
+  .services-grid,
   .projects-grid,
   .stories-grid,
-  .certs-grid,
-  .form-grid,
-  .expertise-list,
-  .drivefolio-features-list {
+  .credential-list-2col,
+  .form-grid {
     grid-template-columns: 1fr;
   }
 
-  .pillars-grid-2,
-  .principles-grid {
+  .services-grid {
     border-left: none;
   }
 
-  .pillar-card,
-  .principle-card {
+  .service-card {
     border-right: none;
     padding-inline: 0;
   }

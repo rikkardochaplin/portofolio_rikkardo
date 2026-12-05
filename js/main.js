@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initRevealAnimations();
   initHeroStatCounters();
-  initProjectFilters();
   initStoryFilters();
   initPhotoLightbox();
   initContactForm();
@@ -97,16 +96,11 @@ function initRevealAnimations() {
   const revealTargets = Array.from(document.querySelectorAll('[data-reveal], #projects-grid, #stories-grid'));
   if (!revealTargets.length) return;
 
-  // Assign stagger indices to architectural grid/list children
+  // Assign stagger indices to grid/list children
   const staggerSelectors = [
-    '.pillars-grid-2 .pillar-card',
-    '.principles-grid .principle-card',
-    '.expertise-grid .expertise-card',
-    '.stack-ledger .stack-row',
+    '.services-grid .service-card',
     '.experience-timeline .timeline-item',
-    '.edu-stack .edu-card',
-    '.certs-grid .cert-item',
-    '.island-nodes-grid .island-node'
+    '.credentials-strip .credential-block'
   ];
   staggerSelectors.forEach(sel => {
     document.querySelectorAll(sel).forEach((child, idx) => {
@@ -114,7 +108,6 @@ function initRevealAnimations() {
     });
   });
 
-  // Also stagger initial compact visible project/story cards cleanly
   document.querySelectorAll('#projects-grid .project-card').forEach((card, idx) => {
     card.style.setProperty('--stagger-i', String(idx % 6));
   });
@@ -185,37 +178,20 @@ function initHeroStatCounters() {
   });
 }
 
-/* ── 5. Shared Compact Catalog Filtering & Expand Toggle ── */
-function initCompactCatalog({
-  filterGroupId,
-  gridId,
-  cardSelector,
-  expandBtnId,
-  countLabelId,
-  compactLimit,
-  filterMatcher,
-  noun,
-  expandLabel,
-  expandIcon
-}) {
-  const filterGroup = document.getElementById(filterGroupId);
-  const cards = Array.from(document.querySelectorAll(`#${gridId} ${cardSelector}`));
-  const countLabel = document.getElementById(countLabelId);
-  const toggleBtn = document.getElementById(expandBtnId);
+/* ── 5. Visual Stories Category Filtering (stories.html) ── */
+function initStoryFilters() {
+  const filterGroup = document.getElementById('photo-filters');
+  const cards = Array.from(document.querySelectorAll('#stories-grid .story-card'));
+  const countLabel = document.getElementById('stories-count-label');
   if (!filterGroup || !cards.length) return;
 
   let activeFilter = 'all';
-  let expandedAll = false;
 
-  function applyState(animateEntries = false) {
+  function applyFilter(animateEntries = false) {
     let visible = 0;
-
-    cards.forEach((card, idx) => {
-      const matchesFilter = activeFilter === 'all' || filterMatcher(card, activeFilter);
-      const hiddenByCompact = activeFilter === 'all' && !expandedAll && idx >= compactLimit;
-      const show = matchesFilter && !hiddenByCompact;
-      card.classList.toggle('is-hidden', !matchesFilter);
-      card.classList.toggle('is-compact-hidden', hiddenByCompact);
+    cards.forEach(card => {
+      const show = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+      card.classList.toggle('is-hidden', !show);
       card.classList.remove('card-entering');
       if (show) {
         if (animateEntries) {
@@ -226,23 +202,8 @@ function initCompactCatalog({
         visible += 1;
       }
     });
-
     if (countLabel) {
-      countLabel.textContent = activeFilter === 'all' && !expandedAll
-        ? `Showing top ${visible} featured of ${cards.length} ${noun}`
-        : `Showing ${visible} of ${cards.length} ${noun}`;
-    }
-
-    if (toggleBtn) {
-      if (activeFilter === 'all' && cards.length > compactLimit) {
-        toggleBtn.style.display = 'inline-flex';
-        toggleBtn.setAttribute('aria-expanded', String(expandedAll));
-        toggleBtn.innerHTML = expandedAll
-          ? `<i class="fa-solid fa-compress" aria-hidden="true"></i> Show Compact View (Top ${compactLimit})`
-          : `<i class="${expandIcon}" aria-hidden="true"></i> Show All ${cards.length} ${expandLabel} (+${cards.length - compactLimit} more)`;
-      } else {
-        toggleBtn.style.display = 'none';
-      }
+      countLabel.textContent = `Showing ${visible} of ${cards.length} visual stories`;
     }
   }
 
@@ -252,49 +213,11 @@ function initCompactCatalog({
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       activeFilter = btn.getAttribute('data-filter') || 'all';
-      applyState(true);
+      applyFilter(true);
     });
   });
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      expandedAll = !expandedAll;
-      applyState(true);
-    });
-  }
-
-  applyState(false);
-}
-
-function initProjectFilters() {
-  initCompactCatalog({
-    filterGroupId: 'project-filters',
-    gridId: 'projects-grid',
-    cardSelector: '.project-card',
-    expandBtnId: 'projects-expand-btn',
-    countLabelId: 'projects-count-label',
-    compactLimit: 6,
-    filterMatcher: (card, filter) => (card.getAttribute('data-category') || '').split(/\s+/).includes(filter),
-    noun: 'projects',
-    expandLabel: 'Projects',
-    expandIcon: 'fa-solid fa-layer-group'
-  });
-}
-
-/* ── 6. Visual Stories Category Filtering & Compact Toggle ── */
-function initStoryFilters() {
-  initCompactCatalog({
-    filterGroupId: 'photo-filters',
-    gridId: 'stories-grid',
-    cardSelector: '.story-card',
-    expandBtnId: 'stories-expand-btn',
-    countLabelId: 'stories-count-label',
-    compactLimit: 3,
-    filterMatcher: (card, filter) => card.getAttribute('data-category') === filter,
-    noun: 'visual stories',
-    expandLabel: 'Visual Stories',
-    expandIcon: 'fa-regular fa-images'
-  });
+  applyFilter(false);
 }
 
 /* ── 7. Fullscreen Photography Lightbox ── */

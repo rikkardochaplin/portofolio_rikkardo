@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.rikkardotobing.my.id/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.rikkardotobing.my.id/stories.html</loc><priority>0.8</priority></url>
   <url><loc>https://www.rikkardotobing.my.id/drivefolio.html</loc><priority>0.8</priority></url>
   <url><loc>https://www.rikkardotobing.my.id/project.html?id=pamerindo</loc><priority>0.8</priority></url>
   <url><loc>https://www.rikkardotobing.my.id/project.html?id=fhi</loc><priority>0.7</priority></url>
