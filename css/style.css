@@ -458,28 +458,6 @@ ul {
   flex-shrink: 0;
 }
 
-.nav-drivefolio-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-on-dark-muted);
-  background: transparent;
-  border: 1px solid var(--border-dark-strong);
-  padding: 7px 12px;
-  border-radius: var(--radius-xs);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav-drivefolio-pill:hover {
-  border-color: var(--pure-white);
-  color: var(--pure-white);
-}
-
 .nav-toggle {
   display: none;
   background: transparent;
@@ -636,24 +614,6 @@ ul {
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
-}
-
-.hero-inline-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-on-dark-muted);
-  text-decoration: none;
-  padding: 6px 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  margin-left: 6px;
-}
-
-.hero-inline-link:hover {
-  color: var(--pure-white);
-  border-bottom-color: var(--electric-blue);
 }
 
 .hero-socials {
@@ -916,24 +876,7 @@ ul {
   gap: 6px;
 }
 
-/* ── SECTION 06: SELECTED PROJECTS (Deep Navy Exhibition Plates) ── */
-.catalog-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: clamp(24px, 3vw, 34px);
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.catalog-header h3 {
-  font-size: 1.25rem;
-  color: var(--pure-white);
-  margin: 0;
-}
-
+/* ── SECTION 03: SELECTED PROJECTS (Deep Navy Exhibition Plates) ── */
 .filter-group {
   display: flex;
   flex-wrap: wrap;
@@ -1979,10 +1922,6 @@ html.js-ready .stories-grid.revealed .story-card {
 
   .hero-ctas .btn {
     width: 100%;
-  }
-
-  .hero-inline-link {
-    margin-left: 0;
   }
 
   .lightbox-nav {
