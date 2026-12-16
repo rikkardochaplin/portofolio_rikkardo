@@ -16,7 +16,7 @@ Before deploying to production:
    ```
 2. Confirm key static files exist at repository root:
    - `index.html`, `stories.html`, `project.html`, `article.html`, `drivefolio.html`, `404.html`
-   - `css/style.css`, `css/ledger.css`
+   - `css/style.css`, `css/ledger.css`, `css/afterimage.css`
    - `js/data.js`, `js/main.js`
    - `assets/images/` (PNGs + `webp/`), `Photo/` (JPEGs + `webp/`), `assets/data/Rikkardo L. Tobing - Resume.pdf`
    - `robots.txt`, `sitemap.xml`, `vercel.json`

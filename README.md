@@ -24,7 +24,7 @@ Personal engineering portfolio of **Rikkardo L. Tobing**, a **Remote Freelance F
 - [`drivefolio.html`](drivefolio.html) — Searchable, filterable archive of all 23 projects.
 - [`js/data.js`](js/data.js) — Centralized data store for all 23 projects, 9 visual stories, experience, education, and certifications.
 - [`js/main.js`](js/main.js) — Navigation drawer, reveal animations, story filters, photography lightbox, and contact form handler.
-- [`css/style.css`](css/style.css) & [`css/ledger.css`](css/ledger.css) — Shared behavior styles and the cobalt-led editorial visual system.
+- [`css/style.css`](css/style.css), [`css/ledger.css`](css/ledger.css), and [`css/afterimage.css`](css/afterimage.css) — Shared behavior styles, base editorial layouts, and the Afterimage art direction.
 
 ---
 
