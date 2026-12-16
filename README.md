@@ -21,10 +21,10 @@ Personal engineering portfolio of **Rikkardo L. Tobing**, a **Remote Freelance F
 - [`stories.html`](stories.html) — Dedicated Photography & Visual Stories gallery with category filters and fullscreen lightbox.
 - [`project.html`](project.html) — Case study reader (`?id=<slug>`) covering all 23 projects.
 - [`article.html`](article.html) — Visual Story reader (`?id=<slug>`) for all 9 Jakarta photo essays.
-- [`drivefolio.html`](drivefolio.html) — Interactive Three.js (`r128`) 5-island 3D Drivefolio experience with static directory fallback.
+- [`drivefolio.html`](drivefolio.html) — Searchable, filterable archive of all 23 projects.
 - [`js/data.js`](js/data.js) — Centralized data store for all 23 projects, 9 visual stories, experience, education, and certifications.
 - [`js/main.js`](js/main.js) — Navigation drawer, reveal animations, story filters, photography lightbox, and contact form handler.
-- [`css/style.css`](css/style.css) & [`css/drivefolio.css`](css/drivefolio.css) — Architectural Dark & Light stylesheets.
+- [`css/style.css`](css/style.css) & [`css/redesign.css`](css/redesign.css) — Shared portfolio styles and minimal editorial redesign.
 
 ---
 

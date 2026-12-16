@@ -13,12 +13,11 @@ Before deploying to production:
    ```bash
    node --check js/data.js
    node --check js/main.js
-   node --check js/drivefolio-3d.js
    ```
 2. Confirm key static files exist at repository root:
    - `index.html`, `stories.html`, `project.html`, `article.html`, `drivefolio.html`, `404.html`
-   - `css/style.css`, `css/drivefolio.css`
-   - `js/data.js`, `js/main.js`, `js/drivefolio-3d.js`
+   - `css/style.css`, `css/redesign.css`
+   - `js/data.js`, `js/main.js`
    - `assets/images/` (PNGs + `webp/`), `Photo/` (JPEGs + `webp/`), `assets/data/Rikkardo L. Tobing - Resume.pdf`
    - `robots.txt`, `sitemap.xml`, `vercel.json`
 3. **Environment Variables:** None required (100% static frontend). Contact form posts via FormSubmit AJAX to `rikkardotobing1@gmail.com` with `mailto:` fallback.
@@ -42,7 +41,7 @@ vercel whoami
 # 2. Deploy a non-production Preview URL first
 vercel deploy
 
-# 3. Verify the Preview URL (all routes, images, 3D Drivefolio, contact form, Lighthouse)
+# 3. Verify the Preview URL (all routes, images, project archive filters, contact form, Lighthouse)
 # 4. Only after manual verification & approval, deploy to production:
 vercel --prod
 ```
