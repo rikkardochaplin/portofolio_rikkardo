@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#141210" />
+  <rect x="46" y="46" width="12" height="12" fill="#D9381E" />
+  <circle cx="50" cy="16" r="6" fill="#1B3BFA" />
+  <text x="7" y="42" fill="#FAF7F1" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="22" letter-spacing="-1">RLT</text>
+</svg>

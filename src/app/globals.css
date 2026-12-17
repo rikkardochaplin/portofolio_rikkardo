@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #F4EFE6;
+  --color-gesso: #FAF7F1;
+  --color-linen: #E9E1D3;
+  --color-sumi: #141210;
+  --color-graphite: #5B554C;
+  --color-obsidian: #11100E;
+  --color-obsidian-soft: #1B1916;
+  --color-ultramarine: #1B3BFA;
+  --color-vermilion: #D9381E;
+  --color-ochre: #DC9F24;
+  --color-verdigris: #2B5E4E;
+
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+}
+
+:root {
+  --canvas: #F4EFE6;
+  --gesso: #FAF7F1;
+  --linen: #E9E1D3;
+  --sumi: #141210;
+  --graphite: #5B554C;
+  --obsidian: #11100E;
+  --ultramarine: #1B3BFA;
+  --vermilion: #D9381E;
+  --ochre: #DC9F24;
+  --hairline: rgba(20, 18, 16, 0.14);
+  --hairline-dark: rgba(250, 247, 241, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background-color: var(--canvas);
+  color: var(--sumi);
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--sumi);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile unprimed linen & cotton rag paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasGrain)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: var(--ultramarine);
+  color: var(--gesso);
+}
+
+/* Editorial hairlines and gallery mat framing */
+.gallery-rule {
+  border-color: var(--hairline);
+}
+
+.gallery-rule-dark {
+  border-color: var(--hairline-dark);
+}
+
+.gallery-mat {
+  background-color: var(--gesso);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 18px 40px -28px rgba(20, 18, 16, 0.35);
+}
+
+.pigment-shadow-ultramarine {
+  box-shadow: 10px 10px 0 0 var(--ultramarine);
+}
+
+.pigment-shadow-vermilion {
+  box-shadow: 10px 10px 0 0 var(--vermilion);
+}
+
+.pigment-shadow-ochre {
+  box-shadow: 10px 10px 0 0 var(--ochre);
+}
+
+.pigment-shadow-sumi {
+  box-shadow: 10px 10px 0 0 var(--sumi);
+}
+
+/* Marquee slow architectural ticker */
+@keyframes atelier-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-atelier-marquee {
+  animation: atelier-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-atelier-marquee {
+    animation: none;
+  }
+}
