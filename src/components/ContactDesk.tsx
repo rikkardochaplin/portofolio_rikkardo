@@ -1,7 +1,16 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Clock, FileDown, Send } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Copy,
+  FileDown,
+  Mail,
+  MessageCircle,
+  Send,
+} from "lucide-react";
 import { PORTFOLIO_META } from "@/data/portfolio";
 
 type InquiryMode = "freelance" | "fulltime" | "advisory";
@@ -21,6 +30,12 @@ const MODE_LABELS: Record<InquiryMode, { title: string; placeholder: string }> =
   },
 };
 
+interface FallbackDraft {
+  mailtoHref: string;
+  whatsappHref: string;
+  plainText: string;
+}
+
 export function ContactDesk() {
   const [mode, setMode] = useState<InquiryMode>("freelance");
   const [name, setName] = useState("");
@@ -32,7 +47,40 @@ export function ContactDesk() {
     type: "idle" | "info" | "success" | "error";
     text: string;
   }>({ type: "idle", text: "" });
+  const [fallback, setFallback] = useState<FallbackDraft | null>(null);
+  const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const buildFallbackDraft = (
+    cleanName: string,
+    cleanEmail: string,
+    cleanSubject: string,
+    cleanMessage: string
+  ): FallbackDraft => {
+    const modeTitle = MODE_LABELS[mode].title;
+    const fullSubject = `[Portfolio · ${modeTitle}] ${cleanSubject}`;
+    const plainText = `Hi Rikkardo,\n\nFrom: ${cleanName} (${cleanEmail})\nType: ${modeTitle}\nScope: ${cleanSubject}\n\n${cleanMessage}`;
+    return {
+      mailtoHref: `mailto:${PORTFOLIO_META.email}?subject=${encodeURIComponent(
+        fullSubject
+      )}&body=${encodeURIComponent(plainText)}`,
+      whatsappHref: `${PORTFOLIO_META.whatsappUrl}?text=${encodeURIComponent(
+        plainText
+      )}`,
+      plainText,
+    };
+  };
+
+  const handleCopyDraft = async () => {
+    if (!fallback) return;
+    try {
+      await navigator.clipboard.writeText(fallback.plainText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -45,44 +93,72 @@ export function ContactDesk() {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (cleanName.length < 2) {
-      setStatus({ type: "error", text: "Please enter your full name (at least 2 characters)." });
+      setFallback(null);
+      setStatus({
+        type: "error",
+        text: "Please enter your full name (at least 2 characters).",
+      });
       return;
     }
     if (!emailRegex.test(cleanEmail)) {
-      setStatus({ type: "error", text: "Please enter a valid email address." });
+      setFallback(null);
+      setStatus({
+        type: "error",
+        text: "Please enter a valid email address.",
+      });
       return;
     }
     if (cleanMessage.length < 10) {
-      setStatus({ type: "error", text: "Please share a short note (at least 10 characters)." });
+      setFallback(null);
+      setStatus({
+        type: "error",
+        text: "Please share a short note (at least 10 characters).",
+      });
       return;
     }
 
     setSubmitting(true);
+    setFallback(null);
+    setCopied(false);
     setStatus({ type: "info", text: "Dispatching correspondence..." });
 
-    try {
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${PORTFOLIO_META.email}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: cleanName,
-            email: cleanEmail,
-            inquiry_type: MODE_LABELS[mode].title,
-            _subject: `[Portfolio · ${MODE_LABELS[mode].title}] ${cleanSubject} — ${cleanName}`,
-            message: cleanMessage,
-            _template: "table",
-            _captcha: "false",
-          }),
-        }
-      );
+    const draft = buildFallbackDraft(
+      cleanName,
+      cleanEmail,
+      cleanSubject,
+      cleanMessage
+    );
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          mode: MODE_LABELS[mode].title,
+          subject: cleanSubject,
+          message: cleanMessage,
+          honeypot,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        throw new Error(
+          data?.error || `Delivery service returned HTTP ${response.status}.`
+        );
       }
 
       setStatus({
@@ -93,19 +169,21 @@ export function ContactDesk() {
       setEmail("");
       setSubject("");
       setMessage("");
-    } catch {
-      const mailSubject = encodeURIComponent(
-        `[Portfolio · ${MODE_LABELS[mode].title}] ${cleanSubject}`
-      );
-      const mailBody = encodeURIComponent(
-        `From: ${cleanName} (${cleanEmail})\nType: ${MODE_LABELS[mode].title}\n\n${cleanMessage}`
-      );
+    } catch (err) {
+      const errMsg =
+        err instanceof Error && err.name === "AbortError"
+          ? "The email relay took too long to respond."
+          : err instanceof Error && err.message
+          ? err.message
+          : "Direct email relay is temporarily unavailable.";
+
+      setFallback(draft);
       setStatus({
         type: "error",
-        text: "Direct delivery was unreachable. Opening your default email client instead...",
+        text: `${errMsg} Send your prepared message in one click below:`,
       });
-      window.location.href = `mailto:${PORTFOLIO_META.email}?subject=${mailSubject}&body=${mailBody}`;
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
@@ -199,7 +277,7 @@ export function ContactDesk() {
                       Curriculum Vitae
                     </div>
                     <div className="text-sm font-medium text-sumi group-hover:text-ultramarine">
-                      Rikkardo L. Tobing — Resume.pdf
+                      Rikkardo L Tobing — Resume.pdf
                     </div>
                   </div>
                 </div>
@@ -221,7 +299,7 @@ export function ContactDesk() {
           </div>
 
           {/* Right Column: Exhibition Commission Sheet */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="gallery-mat pigment-shadow-sumi p-7 sm:p-10">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sumi/12 pb-6">
                 <div>
@@ -360,7 +438,7 @@ export function ContactDesk() {
                   <div
                     role="status"
                     aria-live="polite"
-                    className={`flex items-start gap-2.5 border p-3.5 text-xs leading-relaxed ${
+                    className={`border p-4 text-xs leading-relaxed ${
                       status.type === "success"
                         ? "border-verdigris/40 bg-verdigris/10 text-verdigris"
                         : status.type === "error"
@@ -368,10 +446,41 @@ export function ContactDesk() {
                         : "border-sumi/20 bg-canvas text-graphite"
                     }`}
                   >
-                    {status.type === "success" && (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                    <div className="flex items-start gap-2.5">
+                      {status.type === "success" && (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                      )}
+                      <span>{status.text}</span>
+                    </div>
+
+                    {fallback && (
+                      <div className="mt-3.5 flex flex-wrap gap-2">
+                        <a
+                          href={fallback.whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 bg-sumi px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-gesso transition-colors hover:bg-ultramarine"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>Send via WhatsApp</span>
+                        </a>
+                        <a
+                          href={fallback.mailtoHref}
+                          className="inline-flex items-center gap-1.5 border border-sumi/30 bg-gesso px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-sumi transition-colors hover:border-sumi"
+                        >
+                          <Mail className="h-3.5 w-3.5" />
+                          <span>Open Email App</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={handleCopyDraft}
+                          className="inline-flex items-center gap-1.5 border border-sumi/25 bg-canvas px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-sumi transition-colors hover:border-sumi cursor-pointer"
+                        >
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>{copied ? "Copied!" : "Copy Message"}</span>
+                        </button>
+                      </div>
                     )}
-                    <span>{status.text}</span>
                   </div>
                 )}
               </form>
