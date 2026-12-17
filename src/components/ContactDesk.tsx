@@ -152,30 +152,84 @@ export function ContactDesk() {
 
       const data = (await response.json().catch(() => null)) as {
         ok?: boolean;
+        tryClientRelay?: boolean;
         error?: string;
       } | null;
 
-      if (!response.ok || !data?.ok) {
-        throw new Error(
-          data?.error || `Delivery service returned HTTP ${response.status}.`
-        );
+      if (response.ok && data?.ok) {
+        setStatus({
+          type: "success",
+          text: `Thank you, ${cleanName}. Your inquiry has been delivered to ${PORTFOLIO_META.email}.`,
+        });
+        setName("");
+        setEmail("");
+        setSubject("");
+        setMessage("");
+        return;
       }
 
-      setStatus({
-        type: "success",
-        text: `Thank you, ${cleanName}. Your inquiry has been delivered to ${PORTFOLIO_META.email}.`,
-      });
-      setName("");
-      setEmail("");
-      setSubject("");
-      setMessage("");
+      // If no server email key is configured yet, try browser-side FormSubmit (works on normal residential/mobile networks)
+      if (data?.tryClientRelay) {
+        const fsController = new AbortController();
+        const fsTimer = window.setTimeout(() => fsController.abort(), 7000);
+        try {
+          const fsRes = await fetch(
+            `https://formsubmit.co/ajax/${encodeURIComponent(PORTFOLIO_META.email)}`,
+            {
+              method: "POST",
+              signal: fsController.signal,
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({
+                name: cleanName,
+                email: cleanEmail,
+                inquiry_type: MODE_LABELS[mode].title,
+                _subject: `[Portfolio · ${MODE_LABELS[mode].title}] ${cleanSubject} — ${cleanName}`,
+                message: cleanMessage,
+                _template: "table",
+                _captcha: "false",
+              }),
+            }
+          );
+          const fsData = (await fsRes.json().catch(() => null)) as {
+            success?: boolean | string;
+            message?: string;
+          } | null;
+
+          if (
+            fsRes.ok &&
+            (fsData?.success === true || fsData?.success === "true")
+          ) {
+            setStatus({
+              type: "success",
+              text: `Thank you, ${cleanName}. Your inquiry has been delivered to ${PORTFOLIO_META.email}.`,
+            });
+            setName("");
+            setEmail("");
+            setSubject("");
+            setMessage("");
+            return;
+          }
+          throw new Error(
+            fsData?.message || "Direct form delivery is blocked on this network."
+          );
+        } finally {
+          window.clearTimeout(fsTimer);
+        }
+      }
+
+      throw new Error(
+        data?.error || `Delivery service returned HTTP ${response.status}.`
+      );
     } catch (err) {
       const errMsg =
         err instanceof Error && err.name === "AbortError"
-          ? "The email relay took too long to respond."
+          ? "Direct email delivery timed out on this network."
           : err instanceof Error && err.message
           ? err.message
-          : "Direct email relay is temporarily unavailable.";
+          : "Direct email delivery is temporarily unavailable.";
 
       setFallback(draft);
       setStatus({

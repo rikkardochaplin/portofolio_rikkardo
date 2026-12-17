@@ -145,77 +145,13 @@ export async function POST(request: Request) {
     }
   }
 
-  // Provider 3: Server-side FormSubmit relay (avoids client CORS/CSP/firewall blocks)
-  const origin =
-    request.headers.get("origin") || PORTFOLIO_META.domain;
-
-  try {
-    const fsRes = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
-      {
-        method: "POST",
-        signal: AbortSignal.timeout(8500),
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Origin: origin,
-          Referer: `${origin}/contact`,
-          "User-Agent": "RikkardoPortfolio/2.0",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          inquiry_type: mode,
-          _subject: fullSubject,
-          message,
-          _template: "table",
-          _captcha: "false",
-        }),
-      }
-    );
-
-    const rawText = await fsRes.text();
-    let parsed: { success?: boolean | string; message?: string } | null = null;
-    try {
-      parsed = JSON.parse(rawText) as {
-        success?: boolean | string;
-        message?: string;
-      };
-    } catch {
-      parsed = null;
-    }
-
-    const isSuccess =
-      fsRes.ok &&
-      (parsed?.success === true || parsed?.success === "true");
-
-    if (isSuccess) {
-      return NextResponse.json({ ok: true, provider: "formsubmit" });
-    }
-
-    const reason =
-      parsed?.message || `Email relay responded with status ${fsRes.status}.`;
-    const needsActivation = /activation|confirm|activate/i.test(reason);
-
-    return NextResponse.json(
-      {
-        ok: false,
-        needsActivation,
-        error: needsActivation
-          ? "FormSubmit requires a one-time email confirmation in your inbox (or add RESEND_API_KEY on Vercel for instant delivery)."
-          : reason,
-      },
-      { status: 502 }
-    );
-  } catch (err) {
-    console.error("FormSubmit server relay failed:", err);
-    return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "Email relay timed out right now. You can send this exact note instantly via WhatsApp or your email app below.",
-      },
-      { status: 504 }
-    );
-  }
+  // No server-side email provider configured yet (FormSubmit blocks datacenter IPs with 403)
+  return NextResponse.json(
+    {
+      ok: false,
+      tryClientRelay: true,
+      error: "Server email provider not configured yet.",
+    },
+    { status: 503 }
+  );
 }
