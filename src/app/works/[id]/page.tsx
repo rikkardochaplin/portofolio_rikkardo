@@ -61,10 +61,10 @@ export default async function ProjectCaseStudyPage({
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/works"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gesso/65 transition-colors hover:text-ochre"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-gesso/80 transition-colors hover:text-ochre lg:min-h-[40px]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to All 23 Works</span>
+            <span>Back to All {PROJECTS.length} Projects</span>
           </Link>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -83,25 +83,25 @@ export default async function ProjectCaseStudyPage({
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-gesso/15 pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <div className="flex flex-col gap-3 border-t border-gesso/18 pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gesso/45">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gesso/75">
                   Classification
                 </span>
                 <p className="mt-1 text-sm text-gesso">{project.categoryLabel}</p>
               </div>
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gesso/45">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gesso/75">
                   Technical Context
                 </span>
-                <p className="mt-1 text-sm text-gesso/85">{project.metaLine}</p>
+                <p className="mt-1 text-sm text-gesso/90">{project.metaLine}</p>
               </div>
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex w-fit items-center gap-2 bg-ochre px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-sumi transition-colors hover:bg-gesso"
+                  className="mt-2 inline-flex min-h-[44px] w-fit items-center gap-2 bg-ochre px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.13em] text-sumi transition-colors hover:bg-gesso"
                 >
                   <span>Visit Live Platform</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -112,19 +112,47 @@ export default async function ProjectCaseStudyPage({
         </div>
       </header>
 
-      {/* Main Monograph Body */}
+      {/* Main Case Study Body */}
       <section className="bg-canvas py-16 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+          {/* Executive Summary (At a Glance for Recruiters) */}
+          <div className="mb-12 grid gap-px border border-sumi/18 bg-sumi/14 md:grid-cols-3">
+            <div className="bg-gesso p-6">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ultramarine">
+                01 · My Role &amp; Ownership
+              </span>
+              <p className="mt-2.5 text-sm leading-relaxed text-sumi">
+                {cs.role}
+              </p>
+            </div>
+            <div className="bg-gesso p-6">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-vermilion">
+                02 · Problem Solved
+              </span>
+              <p className="mt-2.5 text-sm leading-relaxed text-graphite">
+                {cs.problem}
+              </p>
+            </div>
+            <div className="bg-gesso p-6">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-verdigris">
+                03 · Verified Result
+              </span>
+              <p className="mt-2.5 text-sm leading-relaxed font-medium text-sumi">
+                {cs.results}
+              </p>
+            </div>
+          </div>
+
           {/* Primary Framed Plate */}
           <div className="gallery-mat p-3 sm:p-5">
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-obsidian">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-linen">
               <Image
                 src={project.webp}
                 alt={project.title}
                 fill
                 priority
                 sizes="(max-width: 1380px) 100vw, 1340px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
@@ -216,7 +244,7 @@ export default async function ProjectCaseStudyPage({
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex w-full items-center justify-center gap-2 bg-sumi px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-gesso transition-colors hover:bg-ultramarine"
+                        className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-sumi px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-gesso transition-colors hover:bg-ultramarine"
                       >
                         <span>Visit Live Site</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -239,7 +267,7 @@ export default async function ProjectCaseStudyPage({
                   </p>
                   <Link
                     href="/contact"
-                    className="mt-5 inline-flex items-center gap-2 bg-gesso px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-sumi transition-colors hover:bg-ochre"
+                    className="mt-5 inline-flex min-h-[44px] items-center gap-2 bg-gesso px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.13em] text-sumi transition-colors hover:bg-ochre"
                   >
                     <span>Discuss Scope</span>
                     <ArrowRight className="h-3.5 w-3.5" />

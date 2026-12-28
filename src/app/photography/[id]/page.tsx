@@ -47,10 +47,10 @@ export default async function PhotographyStoryPage({
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/photography"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gesso/65 transition-colors hover:text-ochre"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-gesso/80 transition-colors hover:text-ochre lg:min-h-[40px]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Darkroom Gallery</span>
+            <span>Back to Photography</span>
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em]">
@@ -60,7 +60,7 @@ export default async function PhotographyStoryPage({
             <span className="text-ochre">{story.tag}</span>
           </div>
 
-          <h1 className="mt-4 font-serif text-4xl italic leading-[1.05] text-gesso sm:text-6xl lg:text-7xl">
+          <h1 className="mt-4 font-serif text-[clamp(2rem,7vw,4.25rem)] italic leading-[1.06] text-gesso">
             {story.title}
           </h1>
 
@@ -136,7 +136,7 @@ export default async function PhotographyStoryPage({
               </div>
               <Link
                 href="/photography"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-gesso/70 hover:text-ochre"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-xs uppercase tracking-[0.13em] text-gesso/80 hover:text-ochre lg:min-h-[36px]"
               >
                 All 09 Plates <ArrowRight className="h-3.5 w-3.5" />
               </Link>

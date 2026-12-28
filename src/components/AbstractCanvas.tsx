@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { RefreshCw, Sparkles } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 
 interface CompositionShape {
   type: "blob" | "arc" | "monolith" | "ribbon" | "dot";
@@ -560,28 +560,22 @@ export function AbstractCanvas({
         aria-label={`Interactive kinetic abstract study number ${seed}. Move cursor to interact or click to morph into a new composition.`}
       />
       {showControls && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-sumi/12 bg-gesso/92 px-3.5 py-2 backdrop-blur-sm">
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ultramarine opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-ultramarine" />
-            </span>
-            <span className="font-medium text-sumi">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 border-b border-sumi/12 bg-gesso/94 px-3 py-1.5 backdrop-blur-sm sm:px-3.5 sm:py-2">
+          <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-graphite">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ultramarine" />
+            <span className="truncate font-medium text-sumi">
               Study No. {String(seed).padStart(3, "0")}
             </span>
             <span className="hidden text-sumi/35 sm:inline">·</span>
-            <span className="hidden items-center gap-1 sm:inline-flex">
-              <Sparkles className="h-3 w-3 text-vermilion" />
-              Live Kinetic Canvas
-            </span>
+            <span className="hidden truncate sm:inline">Interactive Canvas</span>
           </div>
           <button
             type="button"
             onClick={() => remix(0.5, 0.5)}
-            className="pointer-events-auto inline-flex items-center gap-1.5 border border-sumi/20 bg-canvas px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sumi transition-all hover:border-ultramarine hover:bg-ultramarine hover:text-gesso active:scale-95 cursor-pointer"
+            className="pointer-events-auto inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 border border-sumi/22 bg-canvas px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-sumi transition-colors hover:border-sumi hover:bg-sumi hover:text-gesso cursor-pointer lg:min-h-[36px]"
           >
-            <RefreshCw className="h-3 w-3" />
-            <span>New Study</span>
+            <RefreshCw className="h-3 w-3 shrink-0" />
+            <span>Remix</span>
           </button>
         </div>
       )}

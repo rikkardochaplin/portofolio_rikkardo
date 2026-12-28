@@ -4,44 +4,38 @@ import { ArrowLeft } from "lucide-react";
 import { ContactDesk } from "@/components/ContactDesk";
 
 export const metadata: Metadata = {
-  title: "Studio & Contact",
+  title: "Contact & Hiring",
   description:
-    "Commission a Next.js SaaS build, enterprise WordPress optimization, internal tool, or discuss full-time engineering roles with Rikkardo L. Tobing in Jakarta (UTC+7).",
+    "Contact Rikkardo L. Tobing in Jakarta (UTC+7) regarding full-time full-stack/systems engineering roles, freelance Next.js SaaS builds, or enterprise WordPress optimization.",
 };
 
 export default function ContactPage() {
   return (
     <main>
-      <header className="relative overflow-hidden border-b border-sumi/14 bg-obsidian py-14 text-gesso lg:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-ochre/35"
-        />
-        <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+      <header className="border-b border-sumi/14 bg-obsidian py-14 text-gesso lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gesso/65 transition-colors hover:text-ochre"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-gesso/80 transition-colors hover:text-ochre lg:min-h-[40px]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Atrium</span>
+            <span>Back to Overview</span>
           </Link>
 
-          <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="min-w-0 lg:col-span-8">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ochre">
-                Room IV · Studio Desk
-              </span>
-              <h1 className="mt-3 font-display text-[clamp(1.65rem,4.5vw,4.1rem)] font-extrabold leading-[0.92] tracking-tight text-gesso">
-                COMMISSION &amp;{" "}
-                <span className="font-serif font-normal italic text-vermilion">
-                  dialogue.
-                </span>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ochre">
+                Contact · Hiring &amp; Project Inquiries
+              </p>
+              <h1 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-[0.98] tracking-tight text-gesso">
+                Hire or Get in Touch
               </h1>
             </div>
             <div className="min-w-0 lg:col-span-4">
-              <p className="text-sm leading-relaxed text-gesso/70">
-                Open for selected freelance commissions, technical audits, and
-                full-time full-stack or systems engineering opportunities.
+              <p className="text-sm leading-relaxed text-gesso/80">
+                Open for full-time full-stack / systems engineering roles,
+                technical audits, and selected freelance projects. Based in
+                Jakarta (UTC+7).
               </p>
             </div>
           </div>

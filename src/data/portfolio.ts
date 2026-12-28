@@ -64,6 +64,7 @@ export interface ExperienceItem {
   company: string;
   location: string;
   description: string;
+  bullets: string[];
   highlights: string[];
 }
 
@@ -110,12 +111,26 @@ export const PORTFOLIO_META = {
   monogram: "RLT",
   role: "Full-Stack Web & Systems Engineer",
   poeticSubtitle: "Engineer by trade. Observer by instinct.",
+  directSummary:
+    "Full-Stack Web Developer & Enterprise Tech Support Engineer in Jakarta. Building Next.js SaaS platforms, maintaining 8+ B2B exhibition portals serving 500K+ annual visitors at 99.9% uptime, and shipping internal operations tools & applied AI systems.",
+  currentRolesSummary:
+    "Data & Tech Support at Informa Markets Asia · Web Developer at PT Pamerindo Indonesia",
+  coreStackSummary: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Supabase / PostgreSQL",
+    "Firebase",
+    "WordPress Enterprise",
+    "Python & FastAPI",
+    "Microsoft Azure",
+  ],
   tagline: "I shape resilient systems for the web, hold complex operations steady, and study the quiet geometry in between.",
   domain: "https://www.rikkardotobing.my.id",
   location: "Jakarta, Indonesia",
   timezone: "UTC+7",
   coordinates: "06°13′ S / 106°49′ E",
-  availability: "Open for freelance commissions & engineering roles",
+  availability: "Open for full-time engineering roles & freelance projects",
   email: "rikkardotobing1@gmail.com",
   phone: "+62 822-3174-5213",
   whatsappUrl: "https://wa.me/6282231745213",
@@ -131,8 +146,8 @@ export const PORTFOLIO_META = {
 export const PORTFOLIO_STATS = [
   { value: "08+", label: "Live Trade Portals", note: "B2B Exhibition Ecosystem" },
   { value: "500K+", label: "Annual Visitors", note: "Southeast Asia Reach" },
-  { value: "99.9%", label: "Platform Uptime", note: "Peak Exhibition Load" },
-  { value: "23", label: "Catalogued Works", note: "SaaS · Web · AI · IoT" },
+  { value: "99.9%", label: "Platform Uptime", note: "30% Faster Load Speed" },
+  { value: "23", label: "Shipped Projects", note: "14 Live · 9 Internal & AI/IoT" },
 ] as const;
 
 export const PHILOSOPHY: PhilosophyNote[] = [
@@ -1507,6 +1522,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: "Jakarta, Indonesia",
     description:
       "Diagnosing and resolving complex technical incidents across regional platforms, maintaining data reporting pipelines and CRM synchronizations, administering Microsoft Azure and Mimecast, and supporting live B2B exhibition infrastructure.",
+    bullets: [
+      "Diagnose and resolve complex technical incidents across regional platforms and cross-functional teams.",
+      "Maintain data reporting workflows, system optimization, and CRM synchronizations to keep operations reliable.",
+      "Administer Microsoft Azure and Mimecast infrastructure and support live B2B exhibition technology operations.",
+    ],
     highlights: [
       "Technical Troubleshooting",
       "Data Reporting & CRM Sync",
@@ -1516,11 +1536,16 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     period: "Oct 2023 — Present",
-    role: "Web Development",
+    role: "Web Developer",
     company: "PT Pamerindo Indonesia",
     location: "Jakarta, Indonesia",
     description:
       "Managing website releases, CMS architecture, technical SEO, and performance optimization across 7+ flagship event platforms serving 500,000+ annual visitors. Delivered a 30% load speed improvement alongside new builds for Lab Indonesia, Lab Vietnam, and Cosmobeauté Indonesia.",
+    bullets: [
+      "Manage website content, CMS updates, technical SEO, and scalable architecture across 7+ flagship B2B event platforms serving 500,000+ annual visitors.",
+      "Delivered a 30% site load speed improvement and maintained 99.9% platform uptime during peak exhibition traffic cycles.",
+      "Developed and launched new exhibition websites for Lab Indonesia, Lab Vietnam, and Cosmobeauté Indonesia across Southeast Asia.",
+    ],
     highlights: [
       "7+ Major Event Platforms",
       "30% Load Speed Improvement",
@@ -1559,6 +1584,21 @@ export const CERTIFICATIONS: CertificationItem[] = [
   { name: "BNSP Junior Computer Network Technician", issuer: "BNSP (2022)" },
   { name: "TOEFL Computer-Based — Score 513", issuer: "English Proficiency" },
 ];
+
+export const FEATURED_PROJECTS: ProjectItem[] = PROJECTS.filter((p) => p.featured);
+
+export const LIVE_PROJECTS_COUNT = PROJECTS.filter((p) => Boolean(p.liveUrl)).length;
+
+export function getProjectRoleTitle(project: ProjectItem): string {
+  const role = project.caseStudy.role;
+  if (role.includes(" — ")) {
+    return role.split(" — ")[0].trim();
+  }
+  if (role.includes(" responsible for")) {
+    return role.split(" responsible for")[0].trim();
+  }
+  return role;
+}
 
 export function getProjectById(id: string): ProjectItem | undefined {
   return PROJECTS.find((p) => p.id === id);

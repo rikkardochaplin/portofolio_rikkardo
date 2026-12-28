@@ -67,8 +67,7 @@ export const metadata: Metadata = {
     url: PORTFOLIO_META.domain,
     siteName: PORTFOLIO_META.name,
     title: `${PORTFOLIO_META.name} — Full-Stack Web & Systems Engineer`,
-    description:
-      "Engineer by trade. Observer by instinct. Shipping Next.js SaaS platforms, high-traffic exhibition portals, internal operational tools, and Python/AI automation.",
+    description: PORTFOLIO_META.directSummary,
     images: [
       {
         url: PORTFOLIO_META.profileImg,

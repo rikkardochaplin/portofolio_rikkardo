@@ -1,5 +1,11 @@
 import { AtriumFoyer } from "@/components/AtriumFoyer";
+import { HomeOverviewSections } from "@/components/HomeOverviewSections";
 
 export default function HomePage() {
-  return <AtriumFoyer />;
+  return (
+    <main>
+      <AtriumFoyer />
+      <HomeOverviewSections />
+    </main>
+  );
 }

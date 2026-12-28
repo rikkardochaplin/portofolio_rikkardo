@@ -3,38 +3,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from "lucide-react";
 import {
+  ArrowRight,
+  ArrowUpRight,
+  LayoutGrid,
+  List,
+  Search,
+} from "lucide-react";
+import {
+  LIVE_PROJECTS_COUNT,
   PROJECTS,
-  type PigmentTone,
+  getProjectRoleTitle,
   type ProjectCategory,
 } from "@/data/portfolio";
 
-type WorksFilter = "all" | "featured" | ProjectCategory;
+type WorksFilter = "all" | "featured" | "live" | ProjectCategory;
 
 const CATEGORY_OPTIONS: { id: WorksFilter; label: string }[] = [
-  { id: "all", label: "All Works" },
+  { id: "all", label: "All Projects" },
   { id: "featured", label: "Featured" },
+  { id: "live", label: "Live Demos" },
   { id: "fullstack", label: "Full-Stack Apps" },
   { id: "web", label: "Web Portals" },
   { id: "enterprise", label: "Enterprise" },
   { id: "ai", label: "Applied AI" },
   { id: "iot", label: "IoT & Hardware" },
 ];
-
-const PIGMENT_DOT: Record<PigmentTone, string> = {
-  ultramarine: "bg-ultramarine",
-  vermilion: "bg-vermilion",
-  ochre: "bg-ochre",
-  sumi: "bg-sumi",
-};
-
-const PIGMENT_TAG: Record<PigmentTone, string> = {
-  ultramarine: "bg-ultramarine text-gesso",
-  vermilion: "bg-vermilion text-gesso",
-  ochre: "bg-ochre text-sumi",
-  sumi: "bg-sumi text-gesso",
-};
 
 export function WorksCatalogue() {
   const [category, setCategory] = useState<WorksFilter>("all");
@@ -49,6 +43,8 @@ export function WorksCatalogue() {
           ? true
           : category === "featured"
           ? Boolean(project.featured)
+          : category === "live"
+          ? Boolean(project.liveUrl)
           : project.categories.includes(category);
       const matchQuery =
         !q ||
@@ -57,6 +53,8 @@ export function WorksCatalogue() {
           project.badge,
           project.shortDesc,
           project.metaLine,
+          project.caseStudy.role,
+          project.caseStudy.results,
           ...project.tags,
         ]
           .join(" ")
@@ -67,10 +65,10 @@ export function WorksCatalogue() {
   }, [category, query]);
 
   return (
-    <section className="bg-canvas py-14 lg:py-20">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+    <section className="bg-canvas py-12 lg:py-16">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-8 xl:px-12">
         {/* Controls Bar */}
-        <div className="flex flex-col gap-5 border-b border-sumi/14 pb-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-5 border-b border-sumi/14 pb-7 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="group"
             aria-label="Filter projects by category"
@@ -82,6 +80,8 @@ export function WorksCatalogue() {
                   ? PROJECTS.length
                   : opt.id === "featured"
                   ? PROJECTS.filter((p) => p.featured).length
+                  : opt.id === "live"
+                  ? LIVE_PROJECTS_COUNT
                   : PROJECTS.filter((p) =>
                       p.categories.includes(opt.id as ProjectCategory)
                     ).length;
@@ -92,7 +92,7 @@ export function WorksCatalogue() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setCategory(opt.id)}
-                  className={`border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                  className={`min-h-[44px] border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.11em] transition-colors cursor-pointer lg:min-h-[40px] ${
                     active
                       ? "border-sumi bg-sumi text-gesso"
                       : "border-sumi/18 bg-gesso text-sumi hover:border-sumi"
@@ -107,56 +107,56 @@ export function WorksCatalogue() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="relative flex-1 sm:w-64 sm:flex-none">
-              <span className="sr-only">Search catalogued works</span>
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-graphite" />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <label className="relative block w-full sm:w-64">
+              <span className="sr-only">Search projects</span>
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-graphite" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search title, stack..."
-                className="w-full border border-sumi/20 bg-gesso py-2 pr-3.5 pl-9 font-mono text-xs text-sumi placeholder:text-graphite/60 focus:border-ultramarine focus:outline-none"
+                placeholder="Search projects or stack..."
+                className="min-h-[44px] w-full border border-sumi/22 bg-gesso py-2 pr-3.5 pl-10 font-mono text-xs text-sumi placeholder:text-graphite focus:border-ultramarine"
               />
             </label>
 
-            <div className="inline-flex border border-sumi/20 bg-gesso p-0.5">
+            <div className="inline-flex w-fit shrink-0 border border-sumi/22 bg-gesso p-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode("gallery")}
-                aria-label="Gallery view"
+                aria-label="Card grid view"
                 aria-pressed={viewMode === "gallery"}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] cursor-pointer ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.11em] cursor-pointer lg:min-h-[40px] ${
                   viewMode === "gallery"
                     ? "bg-sumi text-gesso"
                     : "text-graphite hover:text-sumi"
                 }`}
               >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Plates</span>
+                <LayoutGrid className="h-4 w-4 shrink-0" />
+                <span>Cards</span>
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("index")}
-                aria-label="Archival index view"
+                aria-label="Compact list view"
                 aria-pressed={viewMode === "index"}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] cursor-pointer ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.11em] cursor-pointer lg:min-h-[40px] ${
                   viewMode === "index"
                     ? "bg-sumi text-gesso"
                     : "text-graphite hover:text-sumi"
                 }`}
               >
-                <List className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Index</span>
+                <List className="h-4 w-4 shrink-0" />
+                <span>List</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Status Bar */}
-        <div className="mt-6 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-graphite">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.12em] text-graphite">
           <span role="status" aria-live="polite">
-            Showing {filtered.length} of {PROJECTS.length} catalogued works
+            Showing {filtered.length} of {PROJECTS.length} projects
           </span>
           {(category !== "all" || query.trim() !== "") && (
             <button
@@ -165,7 +165,7 @@ export function WorksCatalogue() {
                 setCategory("all");
                 setQuery("");
               }}
-              className="text-vermilion underline underline-offset-4 hover:text-sumi cursor-pointer"
+              className="min-h-[44px] text-vermilion underline underline-offset-4 hover:text-sumi cursor-pointer lg:min-h-[36px]"
             >
               Reset filters
             </button>
@@ -174,74 +174,96 @@ export function WorksCatalogue() {
 
         {/* Empty State */}
         {filtered.length === 0 ? (
-          <div className="mt-12 border border-sumi/15 bg-gesso p-12 text-center">
-            <p className="font-serif text-3xl italic text-sumi">
-              No catalogued works match that query.
+          <div className="mt-10 border border-sumi/15 bg-gesso p-10 text-center sm:p-12">
+            <p className="font-display text-2xl font-bold text-sumi">
+              No projects match that query.
             </p>
             <p className="mt-2 text-sm text-graphite">
               Try a broader term or switch back to all categories.
             </p>
           </div>
         ) : viewMode === "gallery" ? (
-          /* Plates Gallery View */
-          <div className="mt-10 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((project) => (
+          /* Clean Editorial Card Grid — min-w-0 guarantees 0 horizontal overflow on 320px/390px */
+          <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((project, idx) => (
               <article
                 key={project.id}
-                className="group flex flex-col overflow-hidden border border-sumi/15 bg-gesso transition-all duration-300 hover:-translate-y-1 hover:border-sumi hover:shadow-[8px_8px_0_0_#141210]"
+                className="group flex min-w-0 flex-col overflow-hidden border border-sumi/14 bg-gesso transition-colors duration-200 hover:border-sumi/40"
               >
                 <Link
                   href={`/works/${project.id}`}
-                  className="relative aspect-[16/10] overflow-hidden bg-obsidian"
+                  className="relative block aspect-[16/10] w-full overflow-hidden border-b border-sumi/12 bg-linen"
                 >
                   <Image
                     src={project.webp}
                     alt={project.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    priority={idx < 3}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <span
-                    className={`absolute top-3 left-3 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] ${PIGMENT_TAG[project.pigment]}`}
-                  >
-                    CAT. {project.catalogueNumber}
-                  </span>
                 </Link>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
-                      {project.badge}
-                    </p>
+                <div className="flex min-w-0 flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div className="min-w-0">
+                    <div className="flex min-w-0 items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.11em]">
+                      <span className="min-w-0 truncate text-graphite">
+                        {project.catalogueNumber} · {project.badge}
+                      </span>
+                      <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-sumi">
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            project.liveUrl ? "bg-verdigris" : "bg-ochre-ink"
+                          }`}
+                        />
+                        {project.liveUrl ? "Live" : "Internal"}
+                      </span>
+                    </div>
+
                     <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-sumi">
                       <Link
                         href={`/works/${project.id}`}
-                        className="transition-colors hover:text-ultramarine"
+                        className="inline-flex min-h-[44px] items-center transition-colors hover:text-ultramarine lg:min-h-[36px]"
                       >
                         {project.title}
                       </Link>
                     </h2>
-                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-graphite">
+
+                    <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-graphite">
                       {project.shortDesc}
                     </p>
+
+                    {/* Clean Hairline Role & Result Rows */}
+                    <dl className="mt-4 space-y-1.5 border-t border-sumi/12 pt-3.5 text-xs leading-relaxed">
+                      <div>
+                        <dt className="inline font-mono text-[11px] uppercase tracking-[0.08em] text-ultramarine">
+                          Role:{" "}
+                        </dt>
+                        <dd className="inline font-medium text-sumi">
+                          {getProjectRoleTitle(project)}
+                        </dd>
+                      </div>
+                      <div className="line-clamp-2">
+                        <dt className="inline font-mono text-[11px] uppercase tracking-[0.08em] text-verdigris">
+                          Result:{" "}
+                        </dt>
+                        <dd className="inline text-graphite">
+                          {project.caseStudy.results}
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
 
-                  <div className="mt-6">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span
-                          key={tag}
-                          className="border border-sumi/14 bg-canvas px-2 py-0.5 font-mono text-[10px] text-sumi/75"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="mt-5 min-w-0 border-t border-sumi/12 pt-3.5">
+                    <p className="break-words font-mono text-[11px] text-graphite">
+                      {project.tags.slice(0, 4).join(" · ")}
+                    </p>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-sumi/10 pt-4">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                       <Link
                         href={`/works/${project.id}`}
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-sumi hover:text-ultramarine"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-sumi hover:text-ultramarine lg:min-h-[36px]"
                       >
                         <span>Case Study</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -251,13 +273,13 @@ export function WorksCatalogue() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-graphite hover:text-vermilion"
+                          className="inline-flex min-h-[44px] items-center gap-1 font-mono text-xs font-medium uppercase tracking-[0.12em] text-vermilion hover:text-sumi lg:min-h-[36px]"
                         >
                           <span>Live</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       ) : (
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-graphite/55">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-graphite">
                           Private / Internal
                         </span>
                       )}
@@ -268,61 +290,62 @@ export function WorksCatalogue() {
             ))}
           </div>
         ) : (
-          /* Archival Index Table View */
-          <div className="mt-10 divide-y divide-sumi/14 border-y border-sumi/14 bg-gesso">
+          /* Clean Ruled List View */
+          <div className="mt-8 divide-y divide-sumi/14 border-y border-sumi/14 bg-gesso">
             {filtered.map((project) => (
               <div
                 key={project.id}
-                className="group grid gap-4 px-5 py-5 transition-colors hover:bg-canvas sm:px-6 lg:grid-cols-12 lg:items-center"
+                className="group grid gap-3 px-4 py-5 transition-colors hover:bg-canvas sm:px-6 lg:grid-cols-12 lg:items-center"
               >
-                <div className="flex items-center gap-3 lg:col-span-1">
+                <div className="flex items-center gap-2.5 lg:col-span-1">
                   <span
-                    className={`h-2.5 w-2.5 shrink-0 ${PIGMENT_DOT[project.pigment]}`}
+                    aria-hidden="true"
+                    className={`h-2 w-2 shrink-0 rounded-full ${
+                      project.liveUrl ? "bg-verdigris" : "bg-ochre-ink"
+                    }`}
                   />
                   <span className="font-mono text-xs text-graphite">
                     {project.catalogueNumber}
                   </span>
                 </div>
 
-                <div className="lg:col-span-4">
-                  <Link
-                    href={`/works/${project.id}`}
-                    className="font-display text-lg font-bold tracking-tight text-sumi transition-colors group-hover:text-ultramarine"
-                  >
-                    {project.title}
-                  </Link>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-graphite">
-                    {project.badge}
+                <div className="min-w-0 lg:col-span-5">
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <Link
+                      href={`/works/${project.id}`}
+                      className="inline-flex min-h-[44px] items-center font-display text-lg font-bold tracking-tight text-sumi transition-colors group-hover:text-ultramarine lg:min-h-[32px]"
+                    >
+                      {project.title}
+                    </Link>
+                    <span className="font-mono text-[11px] text-ultramarine">
+                      {getProjectRoleTitle(project)}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-graphite">
+                    {project.caseStudy.results}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 lg:col-span-4">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <span
-                      key={tag}
-                      className="border border-sumi/14 bg-canvas px-2 py-0.5 font-mono text-[10px] text-sumi/80"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="min-w-0 break-words font-mono text-xs text-graphite lg:col-span-3">
+                  {project.tags.slice(0, 3).join(" · ")}
                 </div>
 
-                <div className="flex items-center justify-end gap-4 lg:col-span-3">
+                <div className="flex flex-wrap items-center justify-end gap-3 lg:col-span-3">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-graphite hover:text-vermilion"
+                      className="inline-flex min-h-[44px] items-center gap-1 font-mono text-xs uppercase tracking-[0.11em] text-vermilion hover:text-sumi lg:min-h-[36px]"
                     >
                       Live <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   )}
                   <Link
                     href={`/works/${project.id}`}
-                    className="inline-flex items-center gap-1.5 border border-sumi/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-sumi transition-colors hover:border-sumi hover:bg-sumi hover:text-gesso"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 border border-sumi/22 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-sumi transition-colors hover:border-sumi hover:bg-sumi hover:text-gesso lg:min-h-[38px]"
                   >
-                    <span>Study</span>
+                    <span>Case Study</span>
                     <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>

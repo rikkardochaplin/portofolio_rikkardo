@@ -5,13 +5,14 @@
   --color-gesso: #FAF7F1;
   --color-linen: #E9E1D3;
   --color-sumi: #141210;
-  --color-graphite: #5B554C;
+  --color-graphite: #4E4941;
   --color-obsidian: #11100E;
   --color-obsidian-soft: #1B1916;
   --color-ultramarine: #1B3BFA;
-  --color-vermilion: #D9381E;
+  --color-vermilion: #C43118;
   --color-ochre: #DC9F24;
-  --color-verdigris: #2B5E4E;
+  --color-ochre-ink: #855A08;
+  --color-verdigris: #235243;
 
   --font-display: var(--font-syne), system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
@@ -24,13 +25,15 @@
   --gesso: #FAF7F1;
   --linen: #E9E1D3;
   --sumi: #141210;
-  --graphite: #5B554C;
+  --graphite: #4E4941;
   --obsidian: #11100E;
   --ultramarine: #1B3BFA;
-  --vermilion: #D9381E;
+  --vermilion: #C43118;
   --ochre: #DC9F24;
+  --ochre-ink: #855A08;
+  --verdigris: #235243;
   --hairline: rgba(20, 18, 16, 0.14);
-  --hairline-dark: rgba(250, 247, 241, 0.16);
+  --hairline-dark: rgba(250, 247, 241, 0.18);
 }
 
 html {
@@ -49,20 +52,38 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tactile unprimed linen & cotton rag paper grain */
+/* Tactile unprimed linen paper grain */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='canvasGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23canvasGrain)'/%3E%3C/svg%3E");
 }
 
 ::selection {
   background-color: var(--ultramarine);
   color: var(--gesso);
+}
+
+/* WCAG 2.4.7: Unmistakable keyboard focus indicators across light & dark surfaces */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ultramarine);
+  outline-offset: 3px;
+}
+
+.bg-obsidian a:focus-visible,
+.bg-obsidian button:focus-visible,
+.bg-sumi a:focus-visible,
+.bg-sumi button:focus-visible {
+  outline-color: var(--ochre);
 }
 
 /* Editorial hairlines and gallery mat framing */
@@ -77,44 +98,10 @@ body::before {
 .gallery-mat {
   background-color: var(--gesso);
   border: 1px solid var(--hairline);
-  box-shadow: 0 18px 40px -28px rgba(20, 18, 16, 0.35);
-}
-
-.pigment-shadow-ultramarine {
-  box-shadow: 10px 10px 0 0 var(--ultramarine);
-}
-
-.pigment-shadow-vermilion {
-  box-shadow: 10px 10px 0 0 var(--vermilion);
-}
-
-.pigment-shadow-ochre {
-  box-shadow: 10px 10px 0 0 var(--ochre);
-}
-
-.pigment-shadow-sumi {
-  box-shadow: 10px 10px 0 0 var(--sumi);
-}
-
-/* Marquee slow architectural ticker */
-@keyframes atelier-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-atelier-marquee {
-  animation: atelier-marquee 38s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-atelier-marquee {
-    animation: none;
   }
 }

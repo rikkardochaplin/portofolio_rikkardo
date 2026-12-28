@@ -12,21 +12,22 @@ import {
   Send,
 } from "lucide-react";
 import { PORTFOLIO_META } from "@/data/portfolio";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 
-type InquiryMode = "freelance" | "fulltime" | "advisory";
+type InquiryMode = "fulltime" | "freelance" | "advisory";
 
 const MODE_LABELS: Record<InquiryMode, { title: string; placeholder: string }> = {
-  freelance: {
-    title: "Freelance Commission",
-    placeholder: "SaaS MVP / Enterprise WordPress / Automation Tool",
-  },
   fulltime: {
     title: "Full-Time Role",
     placeholder: "Full-Stack Engineer / Systems & Tech Ops Role",
   },
+  freelance: {
+    title: "Freelance",
+    placeholder: "SaaS MVP / Enterprise WordPress / Automation Tool",
+  },
   advisory: {
-    title: "Collaboration / Studio",
-    placeholder: "Technical Audit / Exhibition Infrastructure / Creative Build",
+    title: "Advisory / Audit",
+    placeholder: "Technical Audit / Exhibition Infrastructure / Consulting",
   },
 };
 
@@ -37,7 +38,7 @@ interface FallbackDraft {
 }
 
 export function ContactDesk() {
-  const [mode, setMode] = useState<InquiryMode>("freelance");
+  const [mode, setMode] = useState<InquiryMode>("fulltime");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -245,59 +246,48 @@ export function ContactDesk() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-sumi/12 bg-canvas py-24 lg:py-32"
+      className="border-t border-sumi/12 bg-canvas py-16 lg:py-24"
     >
-      {/* Subtle geometric studio ornament in top-right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-20 h-80 w-80 rounded-full border border-ultramarine/20"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-8 -right-8 h-56 w-56 rounded-full border border-vermilion/25"
-      />
-
-      <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Correspondence Desk */}
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Direct Channels */}
           <div className="min-w-0 lg:col-span-5">
-            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ultramarine">
-              <span className="inline-block h-2 w-6 bg-ultramarine" />
-              <span>Studio · Commission &amp; Correspondence</span>
-            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ultramarine">
+              Direct Contact &amp; Resume
+            </p>
 
-            <h2 className="mt-5 font-display text-[clamp(1.75rem,4.2vw,3.4rem)] font-extrabold leading-[0.95] tracking-tight text-sumi">
-              Let’s build{" "}
-              <span className="font-serif font-normal italic text-vermilion">
-                something lasting.
-              </span>
+            <h2 className="mt-3 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-bold leading-[1.02] tracking-tight text-sumi">
+              Discuss a role or project
             </h2>
 
             <p className="mt-5 max-w-md text-sm leading-relaxed text-graphite">
-              Available for selected freelance commissions (Next.js SaaS,
-              high-traffic WordPress portals, internal tools &amp; AI workflows)
-              as well as full-time full-stack or systems engineering roles.
+              Open for full-time Full-Stack Web, Systems, or Data/Tech Support
+              engineering roles as well as freelance Next.js SaaS, WordPress
+              portal, internal tool, and AI workflow builds.
             </p>
 
             {/* Direct Channels Ledger */}
             <div className="mt-10 divide-y divide-sumi/14 border-y border-sumi/14">
-              <a
-                href={`mailto:${PORTFOLIO_META.email}`}
-                className="group flex items-center justify-between py-4 transition-colors hover:text-ultramarine"
-              >
-                <div className="flex items-center gap-3.5">
-                  <Mail className="h-4 w-4 text-vermilion" />
-                  <div>
+              <div className="flex items-center justify-between gap-3 py-3">
+                <a
+                  href={`mailto:${PORTFOLIO_META.email}`}
+                  className="group flex min-h-[44px] min-w-0 flex-1 items-center gap-3.5 py-1 transition-colors hover:text-ultramarine"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-vermilion" />
+                  <div className="min-w-0">
                     <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
                       Direct Email
                     </div>
-                    <div className="text-sm font-medium text-sumi group-hover:text-ultramarine">
+                    <div className="truncate text-sm font-medium text-sumi group-hover:text-ultramarine">
                       {PORTFOLIO_META.email}
                     </div>
                   </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-graphite transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ultramarine" />
-              </a>
+                </a>
+                <CopyEmailButton
+                  label="Copy"
+                  className="min-h-[44px] min-w-[44px] shrink-0 justify-center border border-sumi/22 bg-gesso px-3 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-sumi hover:border-ultramarine hover:text-ultramarine"
+                />
+              </div>
 
               <a
                 href={PORTFOLIO_META.whatsappUrl}
@@ -325,7 +315,7 @@ export function ContactDesk() {
                 className="group flex items-center justify-between py-4 transition-colors hover:text-ultramarine"
               >
                 <div className="flex items-center gap-3.5">
-                  <FileDown className="h-4 w-4 text-ochre" />
+                  <FileDown className="h-4 w-4 text-ochre-ink" />
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite">
                       Curriculum Vitae
@@ -352,19 +342,19 @@ export function ContactDesk() {
             </div>
           </div>
 
-          {/* Right Column: Exhibition Commission Sheet */}
+          {/* Right Column: Inquiry Form */}
           <div className="min-w-0 lg:col-span-7">
-            <div className="gallery-mat pigment-shadow-sumi p-7 sm:p-10">
+            <div className="gallery-mat p-7 sm:p-10">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sumi/12 pb-6">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-vermilion">
-                    Dispatch Sheet
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-vermilion">
+                    Message Form
                   </span>
-                  <h3 className="mt-1 font-serif text-3xl italic text-sumi">
-                    Send a project brief or role note
+                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-sumi">
+                    Send a role note or project brief
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-2 border border-verdigris/30 bg-verdigris/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-verdigris">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-verdigris">
                   <span className="h-1.5 w-1.5 rounded-full bg-verdigris" />
                   Responding within 24h
                 </span>
@@ -372,19 +362,20 @@ export function ContactDesk() {
 
               {/* Inquiry Mode Selector */}
               <div className="mt-6">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-graphite">
+                <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-graphite">
                   Nature of Inquiry
                 </span>
                 <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {(["freelance", "fulltime", "advisory"] as const).map((m) => (
+                  {(["fulltime", "freelance", "advisory"] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
+                      aria-pressed={mode === m}
                       onClick={() => setMode(m)}
-                      className={`border px-3.5 py-2.5 text-left font-mono text-[11px] uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                      className={`min-h-[44px] whitespace-nowrap border px-3 py-2.5 text-center font-mono text-[11px] uppercase tracking-[0.09em] transition-colors cursor-pointer ${
                         mode === m
                           ? "border-ultramarine bg-ultramarine text-gesso"
-                          : "border-sumi/18 bg-canvas text-sumi hover:border-sumi"
+                          : "border-sumi/20 bg-canvas text-sumi hover:border-sumi"
                       }`}
                     >
                       {MODE_LABELS[m].title}
@@ -422,7 +413,7 @@ export function ContactDesk() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="mt-2 w-full border border-sumi/20 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/60 focus:border-ultramarine focus:outline-none"
+                      className="mt-2 min-h-[44px] w-full border border-sumi/22 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/80 focus:border-ultramarine"
                     />
                   </div>
                   <div>
@@ -439,7 +430,7 @@ export function ContactDesk() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="mt-2 w-full border border-sumi/20 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/60 focus:border-ultramarine focus:outline-none"
+                      className="mt-2 min-h-[44px] w-full border border-sumi/22 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/80 focus:border-ultramarine"
                     />
                   </div>
                 </div>
@@ -457,7 +448,7 @@ export function ContactDesk() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder={MODE_LABELS[mode].placeholder}
-                    className="mt-2 w-full border border-sumi/20 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/60 focus:border-ultramarine focus:outline-none"
+                    className="mt-2 min-h-[44px] w-full border border-sumi/22 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/80 focus:border-ultramarine"
                   />
                 </div>
 
@@ -475,17 +466,17 @@ export function ContactDesk() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Briefly describe the project goals, role, or timeline..."
-                    className="mt-2 w-full resize-y border border-sumi/20 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/60 focus:border-ultramarine focus:outline-none"
+                    className="mt-2 w-full resize-y border border-sumi/22 bg-canvas px-4 py-3 text-sm text-sumi placeholder:text-graphite/80 focus:border-ultramarine"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center gap-2 border border-sumi bg-sumi px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] text-gesso transition-colors hover:border-ultramarine hover:bg-ultramarine disabled:opacity-60 cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap border border-sumi bg-sumi px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-gesso transition-colors hover:border-ultramarine hover:bg-ultramarine disabled:opacity-60 cursor-pointer"
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  <span>{submitting ? "Sending..." : "Dispatch Inquiry"}</span>
+                  <Send className="h-3.5 w-3.5 shrink-0" />
+                  <span>{submitting ? "Sending..." : "Send Inquiry"}</span>
                 </button>
 
                 {status.type !== "idle" && (
